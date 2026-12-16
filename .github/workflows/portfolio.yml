@@ -1,0 +1,79 @@
+name: Portfolio checks
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check local links and browser behavior
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python3 -m http.server 8181 --bind 127.0.0.1 > /dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/node_modules" node <<'JS'
+          const {chromium} = require('playwright-core');
+          const assert = require('node:assert/strict');
+          const root = 'http://127.0.0.1:8181/';
+          (async()=>{
+            const browser = await chromium.launch({channel:'chrome'});
+            const errors = [];
+            const pages = ['index.html','harvard-processor.html','qc-ldpc.html','monkey-guard.html','eagle-os.html'];
+            for (const width of [1366,390]) for (const theme of ['dark','light']) {
+              const page = await browser.newPage({viewport:{width,height:844}});
+              page.setDefaultTimeout(6000);
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('console',m=>{if(m.type()==='error') errors.push(m.text())});
+              await page.addInitScript(t=>localStorage.setItem('mdt-theme',t),theme);
+              const checkWidth=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url()+' overflow at '+width);
+              for (const file of pages) {
+                assert.equal((await page.goto(root+file)).status(),200);
+                assert.equal(await page.locator('body').evaluate(b=>b.classList.contains('light')),theme==='light');
+                await checkWidth();
+                const links=await page.evaluate(()=>Array.from(document.querySelectorAll('a[href],img[src],link[rel=stylesheet]'),e=>e.href||e.src));
+                for(const u of new Set(links.filter(x=>x.startsWith(root)))) {
+                  const res=await page.request.get(u);
+                  assert.equal(res.status(),200,u);
+                  if(new URL(u).hash) assert((await res.text()).includes('id="'+new URL(u).hash.slice(1)+'"'),u);
+                }
+                if(file!=='index.html')continue;
+                const color=theme==='light'?'rgb(68, 96, 0)':'rgb(212, 255, 0)';
+                assert.equal(await page.locator('.mark path').evaluate(n=>getComputedStyle(n).stroke),color);
+                assert.equal(await page.locator('#traces circle').first().evaluate(n=>getComputedStyle(n).fill),color);
+                await page.locator('#theme').click();
+                await page.locator('#theme').click();
+                const seen=new Set();
+                for(const tab of await page.locator('.chooser button').all()) {
+                  await tab.click();
+                  for(const btn of await page.locator('[data-layer]').all()) {
+                    await btn.click();
+                    const src=await page.locator('#pcb').evaluate(async im=>{await im.decode();return im.src});
+                    assert(src.endsWith('.webp')); seen.add(src);
+                    assert.equal(await page.locator('#saveview').evaluate(a=>a.href),src);
+                    await checkWidth();
+                  }
+                }
+                assert.equal(seen.size,9);
+                await page.locator('#zoom').click();
+                await page.locator('#next').click();
+                await page.locator('#large').evaluate(im=>im.decode());
+                await page.keyboard.press('ArrowLeft');
+                await page.locator('#large').evaluate(im=>im.decode());
+                await checkWidth();
+                await page.keyboard.press('Escape');
+                assert(!await page.locator('#viewer').isVisible());
+              }
+              await page.close();
+              console.log(width,theme,errors);
+            }
+            const plain=await browser.newPage({javaScriptEnabled:false});
+            await plain.goto(root);
+            assert(await plain.locator('#pcb').evaluate(i=>i.naturalWidth>0));
+            assert.equal(await plain.locator('#name').innerText(),'Battery monitor');
+            await browser.close();
+            assert.deepEqual(errors,[]);
+          })().catch(e=>{console.error(e); process.exit(1)});
+          JS
