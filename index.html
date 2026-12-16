@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.Dharani Teja — Digital design & embedded systems</title>
+<meta name="description" content="Engineering portfolio of M.Dharani Teja, ECE student at IIITDM Kurnool. Explore Verilog, FPGA implementation and embedded vision projects.">
+<meta name="theme-color" content="#0A0A0C">
+<style>
+:root{
+ color-scheme:dark;--bg:#0A0A0C;--surface:#141418;--text:#f5f5ef;--muted:#acacb5;
+ --lime:#D4FF00;--line:#ffffff20;--ease:cubic-bezier(.2,.75,.2,1);--pad:clamp(20px,5vw,90px);
+ --mono:500 12px/1.5 "SFMono-Regular",Consolas,monospace
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
+::selection{background:var(--lime);color:var(--bg)}
+.wrap{width:min(100%,1720px);margin:auto;padding-inline:var(--pad);position:relative}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{font:inherit;border:0;background:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+a,button,summary{transition:color .23s,background-color .23s,transform .3s var(--ease)}
+a:hover,summary:hover,button:hover{color:var(--lime)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1;font-weight:600;letter-spacing:-.065em;text-wrap:balance}
+p{color:var(--muted);max-width:58ch}
+small,.mono,.tags,code,#motion,.marquee{font:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ext:after{content:' ↗';color:var(--lime)}
+header,nav,.mark,.actions,.row,footer,.chooser,.layers,.tags{display:flex;align-items:center;gap:clamp(16px,2.5vw,46px)}
+header,footer,.row{justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--line)}
+.mark{font-weight:800;letter-spacing:-.06em;font-size:24px;gap:10px}
+.mark svg{width:31px}
+nav,.actions,footer{font-size:15px;font-weight:500}
+nav a,footer a{padding:10px 0}
+#progress{position:fixed;z-index:8;inset:0 0 auto;height:2px;transform-origin:left;transform:scaleX(0);background:var(--lime)}
+#glow,#caseCursor{position:fixed;pointer-events:none;left:0;top:0;opacity:0;transition:opacity .18s;will-change:transform}
+#glow{width:540px;height:540px;background:radial-gradient(closest-side,#d4ff0010,transparent)}
+#caseCursor{z-index:9;background:var(--lime);color:#111;padding:13px 19px;border-radius:50px;font-weight:bold;font-size:14px}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding-block:clamp(66px,7vw,120px)}
+.hero .mono{display:flex;align-items:center;gap:12px}
+.hero .mono:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--lime)}
+h1{font-size:clamp(64px,9.4vw,162px);line-height:.92;margin:30px 0;letter-spacing:-.084em}
+.mask{display:block;overflow:hidden;padding:.08em .08em .12em 0;margin:-.08em 0 -.12em}
+.mask>span{display:block;animation:enter .95s var(--ease) both}
+.mask+ .mask>span{animation-delay:.13s}
+@keyframes enter{from{transform:translate3d(0,115%,0)}}
+h1 i{color:var(--lime);font-style:normal}
+.role{color:var(--text);font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;line-height:1.2}
+.intro{margin:16px 0 28px;max-width:49ch}
+.actions,.tags,.chooser{flex-wrap:wrap}
+.primary{background:var(--lime);border-radius:40px;color:#111;font-weight:600;padding:15px 23px}
+.primary span{margin-left:16px}
+.primary:hover{transform:translateY(-3px);color:#111;background:#e6ff6c}
+figure{position:relative;perspective:1000px;min-width:0}
+figure svg{display:block;width:100%;transition:transform .45s var(--ease)}
+#motion{position:absolute;right:12px;bottom:10px;padding:10px;background:var(--bg)}
+.signal{stroke:var(--lime);stroke-width:2;stroke-dasharray:24 180;animation:pulse 2.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.12}50%{opacity:1}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;margin-inline:calc(-1 * var(--pad));font-size:clamp(14px,1.35vw,23px);color:var(--text)}
+.belt,.belt>div{display:flex;width:max-content}
+.belt{animation:roll 36s linear infinite}
+.belt span{padding-block:24px;white-space:nowrap}
+.belt span:after{content:'✳';color:var(--lime);margin:0 3vw}
+@keyframes roll{to{transform:translate3d(-50%,0,0)}}
+main>section:not(.hero){margin-top:clamp(84px,10vw,170px)}
+.row{margin-bottom:40px;align-items:baseline}
+h2{font-size:clamp(45px,6vw,102px)}
+h3{font-size:clamp(30px,3.1vw,53px);margin:12px 0 18px}
+.projects,.processor,.lab,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.projects{align-items:start}
+article,.lab,dialog{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+article{transition:opacity .36s}
+.processor{grid-column:1/-1}
+.panel{padding:clamp(22px,3vw,52px);min-width:0}
+.panel small,.trace b{color:var(--lime)}
+.cover{position:relative;overflow:hidden;background:#101115}
+.cover>a{position:absolute;inset:0;z-index:1}
+.cover>a:focus-visible{outline-offset:-5px}
+.graphic{display:block;width:100%;height:auto}
+.parallax{transform:translate3d(0,var(--offset,0px),0)}
+.zoomArt{transition:transform .65s var(--ease)}
+.cover:has(svg) .parallax{margin-block:-3%}
+.trace{display:grid;align-content:center;gap:15px;padding:clamp(32px,4vw,70px);font:var(--mono);background:linear-gradient(125deg,#22252a,#101114)}
+.trace div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:15px}
+.trace strong{font-size:22px}
+.processor .cover{display:grid;align-content:center}
+.tags{gap:6px;margin:24px 0;font-size:11px}
+.tags span{border:1px solid var(--line);padding:6px 11px;border-radius:30px}
+details,.tools>div{border-top:1px solid var(--line);padding:18px 0}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;color:var(--lime)}
+details[open] summary:after{content:'−'}
+details p,.about p{margin-top:14px}
+.panel .actions,#files{margin-top:18px}
+.chooser{gap:6px;margin-bottom:20px}
+.chooser button,.layers button,dialog button,#zoom{border:1px solid var(--line);border-radius:30px;padding:11px 18px;font-size:14px}
+button[aria-pressed=true]{color:var(--bg);background:var(--lime)}
+.lab{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0}
+.stage{display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#2a2c31,#101013);padding:70px 2%;min-width:0}
+.stage small,#zoom,.layers{position:absolute}
+.stage small{left:20px;top:24px}
+#zoom{right:14px;top:12px;font-size:20px}
+.layers{bottom:18px;gap:6px}
+#pcb,#large{width:100%;display:block}
+#pcb{cursor:zoom-in;min-width:0}
+#specs{display:flex;gap:16px;flex-wrap:wrap;margin:24px 0}
+#specs div,#readout,#notes,.tools span{font-size:14px;color:var(--muted)}
+#specs b,.tools span,code{display:block}
+#specs b{color:var(--text);font-size:16px}
+#notes{margin-bottom:24px}
+#readout{margin-top:16px;max-width:100ch}
+code{overflow-wrap:anywhere;text-transform:none;padding-top:10px}
+dialog{width:min(94vw,1280px);padding:20px;overflow:auto}
+dialog::backdrop{background:#000c}
+dialog form{float:right}
+#large{max-height:75vh;object-fit:contain}
+.about{padding-bottom:96px}
+.tools>div{padding-block:24px}
+.tools b{font-size:20px;letter-spacing:-.03em}
+footer{border-top:1px solid var(--line);padding:32px 0;flex-wrap:wrap}
+.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.waiting:not(:focus-within){opacity:0;transform:translate3d(0,26px,0)}
+@media(hover:hover) and (pointer:fine){
+ .projects:has(article:hover) article:not(:hover,:focus-within){opacity:.52}
+ article:hover .zoomArt{transform:scale(1.04)}
+ .tracking .cover a{cursor:none}
+}
+@media(max-width:850px){
+ .projects,.processor,.lab,.about{grid-template-columns:minmax(0,1fr)}
+ .row{align-items:start;flex-direction:column;gap:14px;margin-bottom:25px}
+ .about{gap:40px}.processor{gap:0}.intro{font-size:15px}
+}
+@media(max-width:700px){
+ header{height:72px;gap:8px}.mark{font-size:18px;gap:5px}.mark svg{width:22px}nav{font-size:13px;gap:13px}
+ .hero{grid-template-columns:100%;padding:52px 0 30px;gap:28px}
+ h1{font-size:16vw;margin:24px 0}.role{font-size:5.55vw}
+ .actions{gap:17px;font-size:14px}.primary{padding:14px 16px}.primary span{margin-left:6px}
+ .chooser button,.layers button{font-size:12px;padding:11px 10px}
+ .marquee span{padding-block:16px}.belt span:after{margin-inline:22px}
+ footer strong{width:100%}footer{font-size:13px}
+}
+@media(max-width:385px){.mark svg{display:none}nav{gap:9px}.chooser button{padding-inline:7px}.stage small{font-size:10px}}
+.paused *{animation-play-state:paused!important;transition:none!important}
+.paused .mask>span{animation:none}
+.paused .waiting{opacity:1!important;transform:none!important}
+.paused .parallax,.paused .zoomArt{transform:none!important}
+html:has(.paused){scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}
+ .parallax,.zoomArt,.primary{transform:none!important}
+ .marquee{overflow:auto}.belt>div[aria-hidden]{display:none}
+}
+ 
+.skip{position:absolute;top:-120px;left:12px;z-index:10;background:var(--lime);color:black;padding:14px}.skip:focus{top:10px}
+.studies:not(:has(.study:target)){display:none}
+.study{display:none}.study:target{display:block}
+.study h2,#contact h2{margin:18px 0 26px;font-size:clamp(36px,5vw,78px)}
+.study p{max-width:72ch}.return{display:inline-block;margin-top:24px;color:var(--lime)}
+.stats,.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;font-size:clamp(24px,3vw,48px);letter-spacing:-.05em;color:var(--lime)}
+.stats span{display:block;color:var(--muted);font:var(--mono);letter-spacing:0}
+.evidence{grid-template-columns:2fr 1fr}.evidence img{width:100%;height:clamp(160px,28vw,420px);object-fit:contain;display:block;background:#060609;margin-bottom:12px;border-radius:10px}
+#contact{border-top:1px solid var(--line);padding:60px 0 90px;margin-top:0}
+#contact i,.email{font-style:normal;color:var(--lime)}.email{display:inline-block;font-size:clamp(17px,3.6vw,56px);letter-spacing:-.04em;overflow-wrap:anywhere;margin-bottom:28px}
+#theme{padding:11px 17px;border:1px solid var(--line);border-radius:32px}
+body.light{color-scheme:light;--bg:#fafaf6;--surface:#fff;--text:#121416;--muted:#51555c;--line:#16161629;--lime:#446000}
+.light :is(.trace,.stage){color:#f7f7f2;--lime:#d4ff00;--muted:#c6c6ca;--line:#ffffff38}
+.light :is(.primary,.skip,#theme,#caseCursor,.chooser button[aria-pressed=true]){color:white;background:#446000}
+.light #motion{background:white;color:#222}
+#pcb{aspect-ratio:14/9;object-fit:contain}
+#large:fullscreen{width:100vw;height:100vh;max-height:none;background:#08080a}#viewer{max-width:96vw}#viewer .actions{justify-content:center}#viewer button{min-height:44px}
+@media(max-width:720px){.stats,.evidence{grid-template-columns:1fr}.stats div{padding:16px}.stats span{font-size:13px}.hero .mono{font-size:10px}nav{gap:10px}.chooser{justify-content:center}.layers{white-space:nowrap}}
+@media(max-width:360px){nav{font-size:12px;gap:8px}.layers button{padding-inline:7px}}
+@media(prefers-reduced-motion:no-preference){.role{animation:rising .65s .35s both}.tools>div:hover{transform:translateX(5px)}.tools>div{transition:transform .25s}@keyframes rising{from{opacity:0;transform:translateY(10px)}}}
+
+#skills .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tools svg{display:block;color:var(--lime);margin:10px 0 26px;animation:drift 5s ease-in-out infinite}
+.tools>div:nth-child(2) svg{animation-delay:-2s}.tools>div:nth-child(3) svg{animation-delay:-4s}
+@keyframes drift{50%{transform:translateY(-6px) rotate(4deg)}}
+.hero figure svg{animation:floatChip 7s ease-in-out infinite}
+@keyframes floatChip{50%{translate:0 -10px}}
+.hero figure:hover svg{animation-play-state:paused}
+#achievements{margin:0 auto 90px}
+#achievements .stats div{font-size:clamp(22px,2.5vw,38px)}
+#achievements span{margin-top:14px;line-height:1.65}
+#about .experience p{padding:14px 0;border-top:1px solid var(--line)}
+#about h2,#skills h2,#achievements h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:32px}
+#theme{font-size:13px;padding:9px 14px}
+#large{height:min(64vh,760px);object-fit:contain}
+#viewer:has(#large:fullscreen){overflow:hidden}
+.case{max-width:1080px;margin:70px auto 100px}.case h1{font-size:clamp(46px,7vw,100px);line-height:1.06}
+.case p{margin:18px 0;font-size:18px;max-width:68ch}.case .actions{margin-top:46px}
+.case .trace{margin:32px 0}.case .graphic{margin:32px 0}
+@media(max-width:850px){#skills .tools{grid-template-columns:1fr}.tools svg{margin-bottom:12px}#theme{font-size:12px;padding:7px}nav{gap:12px}}
+@media(max-width:650px){header{flex-wrap:wrap;height:auto;padding:14px 0}header nav{order:3;width:100%;justify-content:space-between}header nav a{padding:6px 0}.hero{padding-top:36px}.hero .mono{font-size:10px}.stage{min-width:0}#viewer{padding:12px}#large{height:54vh}.case{margin-top:36px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="M.Dharani Teja | RTL, FPGA and embedded systems"><meta property="og:description" content="Explore a 14-core decoder, an 8-bit processor, embedded vision and three analog PCB designs.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M.Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#work">Skip to projects</a><div id="glow" aria-hidden="true"></div><div id="caseCursor" aria-hidden="true">View Case ↗</div><div id="progress"></div><div class="wrap">
+<header><a class="mark" href="#top" aria-label="M.Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
+<nav><a href="#work">Projects</a><a href="#boards">PCBs</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-pressed="false">Light mode</button></header>
+<main><section class="hero"><div><div class="mono">ECE · IIITDM Kurnool · Class of 2028</div>
+<h1 aria-label="M.Dharani Teja"><span class="mask"><span>M.Dharani</span></span> <span class="mask"><span>Teja<i>.</i></span></span></h1><p class="role">RTL design, FPGA &amp; embedded systems</p>
+<p class="intro">I design circuits in Verilog, test them on ZedBoard and route analog boards in Altium Designer. My projects span wireless decoding, embedded vision and PCB design.</p>
+<div class="actions"><a class="primary" href="#work">Explore projects <span>↓</span></a><a class="ext" href="Dharani-Teja-Resume.pdf" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></div>
+<figure><svg viewBox="0 0 560 464" role="img" aria-label="An isometric graphite integrated circuit with animated signals moving along its traces">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#333336"/></pattern>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#4a4a50"/><stop offset=".52" stop-color="#242429"/><stop offset="1" stop-color="#101013"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#515257"/><stop offset=".5" stop-color="#77777b"/><stop offset=".51" stop-color="#26262b"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect x="1" y="1" width="558" height="462" fill="url(#dots)"/>
+<g fill="none" stroke="#898990" stroke-width="1.3"><path d="M2 17V2H17M543 2H558V17M2 447V462H17M543 462H558V447"/></g>
+<g transform="translate(280 258) scale(1 .56) rotate(45)"><g id="traces"></g><rect x="-135" y="-115" width="280" height="272" fill="#829428" opacity=".32" filter="url(#blur)"/></g>
+<path fill="url(#edge)" d="M81 217L280 106L479 217V253L280 365L81 253Z"/>
+<path fill="#48484e" d="M81 217L280 105L479 217L280 329Z"/>
+<g transform="translate(280 218) scale(1 .56) rotate(45)" id="pins"></g>
+<path fill="url(#edge)" d="M99 182L280 80L461 182V216L280 318L99 216Z"/>
+<g transform="translate(280 182) scale(1 .56) rotate(45)">
+<rect x="-128" y="-128" width="256" height="256" rx="6" fill="url(#lid)" stroke="#99999c" stroke-width="2"/>
+<rect x="-114" y="-114" width="228" height="228" rx="4" fill="none" stroke="#727376" opacity=".65"/>
+<g fill="#D4FF00" font-family="monospace"><circle cx="-96" cy="-95" r="5"/><text x="-84" y="24" font-size="76" font-weight="bold" letter-spacing="4">MDT</text><text x="-80" y="57" font-size="15" letter-spacing="3">FPGA • RTL</text></g></g></svg>
+<button id="motion" type="button" aria-label="Pause animations">Ⅱ Pause</button></figure></section>
+<div class="marquee" role="group" aria-label="Skills"><div class="belt"><div><span>Verilog</span><span>FPGA design</span><span>RTL verification</span><span>ZedBoard</span><span>Altium Designer</span><span>Embedded vision</span><span>KiCad</span><span>Vivado</span><span>ASIC implementation</span><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span></div></div></div>
+<section id="work"><div class="row"><h2>Selected projects</h2><small>FPGA, embedded vision &amp; CPU verification</small></div>
+<div class="projects">
+<article><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 210" role="img" aria-label="Illustrative digital timing traces on a blue grid"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#ffffff" opacity=".13" fill="none"/></pattern></defs><rect width="560" height="210" fill="#143dbd"/><rect width="560" height="210" fill="url(#grid)"/><g fill="#eef6ff" font-family="monospace" font-size="14"><text x="24" y="56">CLK</text><text x="24" y="111">DATA</text><text x="24" y="166">VALID</text></g><g fill="none" stroke="white" stroke-width="3"><path id="clk"/><path d="M96 120H160V92H260V120H344V92H396V120H480V92H560"/><path stroke="#88f4d9" d="M96 175H208V147H432V175H560"/></g><path d="M344 0V210" stroke="#ffe773" stroke-dasharray="5 5"/></svg>
+</div></div><a href="qc-ldpc.html" aria-label="View case · QC-LDPC decoder"></a></div><div class="panel"><small>01 / FPGA · Digital communications</small><h3>QC-LDPC decoder</h3><p>A 648-bit, rate-1/2 decoder on ZedBoard. I worked on the check node unit, which finds the two smallest input magnitudes needed to update each message.</p>
+<div class="tags"><span>Verilog</span><span>Vivado</span><span>Zynq-7000</span></div>
+<details><summary>Why find two minima?</summary><p>Each outgoing message must exclude its own input. For magnitudes 3, 7 and 5, the output for the first input uses 5. Both others use 3. Tracking the two smallest values and the position of the minimum lets the hardware reuse those comparisons.</p><p>The FPGA implementation uses 14 pipelined check node cores. The repository includes simulation results and Vivado reports.</p></details>
+<div class="actions"><a class="ext" href="qc-ldpc.html">Timing &amp; waveforms</a><a class="ext" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">View repository</a></div></div></article>
+<article><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 210" role="img" aria-label="Illustration of a camera lens and a focus frame"><defs><radialGradient id="lens"><stop stop-color="#050e17"/><stop offset=".42" stop-color="#0c1c29"/><stop offset=".6" stop-color="#026b70"/><stop offset=".7" stop-color="#162d40"/><stop offset=".96" stop-color="#030d1b"/><stop offset="1" stop-color="#466078"/></radialGradient></defs><rect width="560" height="210" fill="#0a1a2c"/><circle cx="280" cy="105" r="118" fill="none" stroke="#274153" stroke-width="14"/><circle cx="280" cy="105" r="90" fill="url(#lens)"/><circle cx="280" cy="105" r="78" stroke="#6c91aa" stroke-dasharray="1 5" stroke-width="7" fill="none"/><ellipse cx="261" cy="78" rx="20" ry="8" transform="rotate(-35 261 78)" fill="#a0ebff" opacity=".48"/><path stroke="#77f3d6" stroke-width="3" fill="none" d="M146 62V30H178M382 30H414V62M146 148V180H178M382 180H414V148M265 105H295M280 90V120"/><text x="24" y="39" fill="#77f3d6" font-family="monospace" font-size="14">● CAM 01</text></svg>
+</div></div><a href="monkey-guard.html" aria-label="View case · Monkey Guard"></a></div><div class="panel"><small>02 / Embedded vision</small><h3>Monkey Guard</h3><p>A Raspberry Pi camera project that waits for five seconds of continuous monkey detection before sounding an alert. Brief sightings reset the timer.</p>
+<div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span></div>
+<details><summary>How does the alarm reset?</summary><p>If a monkey leaves after eight seconds, the alarm sounds for three seconds. It stops after 25 seconds at most and waits for a frame without the target before it can trigger again.</p><p>Automated checks cover alarm logic, labels, CPU inference on blank frames and audio decoding. Field accuracy and physical speaker output require separate tests.</p></details>
+<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/Monkey-Guard">View repository</a><a class="ext" href="https://github.com/Dharaniteja19/Monkey-Guard/actions/runs/49486146154">Test results</a><a class="ext" href="monkey-guard.html">Alarm sequence</a></div></div></article>
+<article class="processor"><div class="cover"><div class="parallax"><div class="zoomArt"><div class="trace" aria-label="Processor test results"><small>ICARUS VERILOG / FIRST 14 OF 32 INSTRUCTIONS</small><strong>Program trace &nbsp; <b>PASS</b></strong>
+<div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div>
+</div></div><a href="harvard-processor.html" aria-label="View case · 8-bit Harvard processor"></a></div><div class="panel"><small>03 / RTL verification</small><h3>8-bit Harvard processor</h3><p>I co-developed this processor and verified all 17 opcodes. The arithmetic tests cover every pair of 8-bit operands. The core fetches 32-bit instructions from a separate program memory and operates on 8-bit data.</p><div class="tags"><span>Verilog</span><span>Icarus Verilog</span><span>GitHub Actions</span></div>
+<details><summary>What did the test catch?</summary><p>Reading R12 before the load completed returned an unknown value. The test now waits for writeback. A separate check caught a subtractor that returned 0 for 253 − 3. The corrected circuit returns 250. A mismatch fails the run.</p></details>
+<div class="actions"><a class="ext" href="harvard-processor.html">Read verification results</a></div></div></article></div></section>
+<section id="boards">
+<div class="row"><h2>PCB design lab</h2><small>Altium Designer / 3 boards</small></div>
+<div class="chooser" role="group" aria-label="Choose a PCB"><button aria-pressed="true">Battery monitor</button><button aria-pressed="false">LM317 supply</button><button aria-pressed="false">Triangle wave</button></div>
+<div class="lab"><div class="stage"><small id="side"></small><img id="pcb" loading="lazy" decoding="async" alt="Battery monitor front"><div class="layers" role="group" aria-label="Board view"><button data-layer="top">3D view</button><button data-layer="bot">Reverse</button><button data-layer="assembly">Overhead</button></div><button id="zoom" aria-label="Enlarge board" title="Enlarge board">⤢</button></div>
+<div class="panel" aria-live="polite"><small id="device"></small><h3 id="name"></h3><p id="desc"></p><div id="specs"></div><p id="notes"></p><a class="ext" id="study" href="https://github.com/Dharaniteja19/Altium-PCB-Portfolio">Design notes</a> &nbsp; <a class="ext" id="saveview">Save PNG</a><details id="files"><summary>Project files</summary><div id="paths"></div></details></div></div>
+<dialog id="viewer"><form method="dialog"><button aria-label="Close preview">Close ×</button></form><span id="caption"></span><img id="large" alt=""><div class="actions"><button id="prev" aria-label="Previous PCB view">←</button><button id="expand">Fullscreen</button><button id="next" aria-label="Next PCB view">→</button></div></dialog><p id="readout">Rendered in KiCad from the original Altium PCB documents and embedded STEP models. Some components appear as footprints only. Dimensions are approximate. DRC counts come from saved Altium reports and do not verify electrical performance.</p></section>
+<section id="skills"><h2>Technical expertise</h2><div class="tools"><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18H10V6H22V32H34V11H45"/></svg><b>RTL design &amp; verification</b><span>Verilog, Icarus Verilog, GTKWave</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 10H38V38H10ZM18 18H30V30H18ZM18 3V10M30 3V10M18 38V45M30 38V45M3 18H10M3 30H10M38 18H45M38 30H45"/></svg><b>FPGA &amp; ASIC implementation</b><span>Vivado, Cadence Genus, Innovus, OpenLane, SKY130</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4H44V44H4ZM12 36V25L23 14H36M21 36V30L30 21H36M29 36H36V29"/></svg><b>Embedded systems &amp; PCB design</b><span>Raspberry Pi, ESP32, KiCad, Altium Designer</span></div></div></section><section id="about"  class="about"><div><small>Education · 2028</small><h2>Education &amp; experience</h2><p>I’m pursuing a B.Tech in Electronics and Communication Engineering at IIITDM Kurnool, with a minor in Robotics and Automation.</p><p>I’m interested in what happens between a working simulation and a physical circuit, especially how pipelining changes timing, area and latency.</p></div>
+<div class="experience"><small>Project experience</small><p>Implemented the min/submin check node unit for a QC-LDPC decoder and reviewed routed timing on ZedBoard.</p><p>Co-developed an 8-bit processor and tested arithmetic edge cases with Icarus Verilog.</p><p>Designed three two-layer analog PCBs and reviewed their Altium design-rule reports.</p></div></section>
+<section id="achievements"><small>Selected results</small><h2>Engineering achievements</h2><div class="stats"><div>7 ns<span>Routed decoder period with positive setup and hold slack</span></div><div>65,536<span>Operand pairs checked per arithmetic operation</span></div><div>3 boards<span>Saved design-rule reports with zero violations</span></div></div></section><section id="contact"><small>Contact / Engineering opportunities</small><h2>Get in touch<i>.</i></h2>
+<a class="email" href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a>
+<div class="actions"><a class="ext" href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn</a><a class="ext" href="https://github.com/Dharaniteja19?tab=repositories">All repositories</a><a class="ext" href="Dharani-Teja-Resume.pdf" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></section></main>
+<footer><strong>M.Dharani Teja</strong><a class="ext" href="https://github.com/Dharaniteja19">GitHub / Dharaniteja19</a><a href="#top">Back to top ↑</a></footer></div>
+<script>
+const el=id=>document.getElementById(id);
+let traces='',pins='';
+for(let side=0;side<4;side++){
+ for(let i=-8;i<=8;i++){
+ const y=i*15,bend=168+Math.abs(i)*6,dy=i*8,end=255+((i+8)*13%75),d='M130 '+y+' H'+bend+' l'+Math.abs(dy)+' '+dy+' H'+Math.max(end,bend+Math.abs(dy)+5);
+ traces+='<g transform="rotate('+side*90+')"><path d="'+d+'" stroke="#53554a" stroke-width="1.5" fill="none"/><circle cx="'+Math.max(end,bend+Math.abs(dy)+5)+'" cy="'+(y+dy)+'" r="3" fill="#D4FF00"/>'+(i%3===0?'<path class="signal" fill="none" style="animation-delay:'+(-Math.abs(i+side)*.43)+'s" d="'+d+'"/>':'')+'</g>';
+ pins+='<rect transform="rotate('+side*90+')" x="124" y="'+(y-4)+'" width="26" height="8" rx="1" fill="#bcbdb2" stroke="#3e4037"/>';
+ }}
+el('traces').innerHTML=traces;el('pins').innerHTML=pins;
+el('clk').setAttribute('d','M96 65'+' h28 v-28 h28 v28'.repeat(9));
+const motion=el('motion');
+function pause(off){document.body.classList.toggle('paused',off);motion.textContent=off?'▷ Play':'Ⅱ Pause';motion.setAttribute('aria-label',(off?'Play':'Pause')+' animations')}
+pause(matchMedia('(prefers-reduced-motion: reduce)').matches);
+motion.onclick=()=>pause(!document.body.classList.contains('paused'));
+
+const boards=[
+  {
+    "slug": "battery",
+    "title": "Battery monitor",
+    "chip": "LM339N",
+    "desc": "Four comparator channels and four LED indicators make battery voltage visible at a glance. Each trimmer provides an adjustment point for a switching threshold.",
+    "note": "The battery holder is on the left. Follow the four comparator channels to the indicator LEDs on the opposite edge.",
+    "holes": 56,
+    "size": "136.91 × 79.88 mm",
+    "date": "07-10-2026",
+    "project": "Battery_Monitor.PrjPcb",
+    "schematic": "Battery_Monitor_schematic.SchDoc",
+    "layout": "Battery_Monitor_pcb.PcbDoc",
+    "top": "battery-angled.png",
+    "bot": "battery-reverse.png",
+    "assembly": "battery-overhead.png"
+  },
+  {
+    "slug": "supply",
+    "title": "Adjustable DC supply",
+    "chip": "LM317KCS",
+    "desc": "A single adjustable regulator with a feedback network, a protection diode and terminal connections. The design combines surface-mount and through-hole footprints.",
+    "note": "The regulator sits between two terminal blocks. D1 is present in the layout but has no imported 3D body.",
+    "holes": 28,
+    "size": "52.20 × 20.07 mm",
+    "date": "11-11-2026",
+    "project": "Dual_adjustable_LM317_supply_A.PrjPcb",
+    "schematic": "Sheet1.SchDoc",
+    "layout": "PCB1.PcbDoc",
+    "top": "supply-angled.png",
+    "bot": "supply-reverse.png",
+    "assembly": "supply-overhead.png"
+  },
+  {
+    "slug": "triangle",
+    "title": "Triangle-wave generator",
+    "chip": "LM741",
+    "desc": "An analog waveform generator using a switching stage and an integrator. The switching stage reverses the direction of the voltage ramp at each threshold.",
+    "note": "The two eight-pin footprints are U1 and U2. Their op-amp bodies are absent from the imported 3D models.",
+    "holes": 34,
+    "size": "75.95 × 52.45 mm",
+    "date": "13-10-2026",
+    "project": "triangular_wave_generator.PrjPcb",
+    "schematic": "triangular_wave_gen.SchDoc",
+    "layout": "triangular_wave_gen.PcbDoc",
+    "top": "triangle-angled.png",
+    "bot": "triangle-reverse.png",
+    "assembly": "triangle-overhead.png"
+  }
+];
+let index=0,layer='top';
+const layers={top:'3D / Angled view',bot:'3D / Opposite angle',assembly:'3D / Overhead'};
+const layerButtons=[...document.querySelectorAll('[data-layer]')];
+const tabs=[...document.querySelectorAll('.chooser button')],img=el('pcb');
+const noMotion=()=>document.body.classList.contains('paused')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(animate){
+ const b=boards[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
+ el('side').textContent=layers[layer];
+ el('device').textContent=b.chip+'  ·  2 layers';
+ el('name').textContent=b.title;el('desc').textContent=b.desc;
+ el('specs').innerHTML='<div><b>'+b.size+'</b>Profile</div><div><b>'+b.holes+'</b>Drill locations</div><div><b>0</b>DRC violations</div>';
+ el('notes').textContent=b.note;el('study').href='https://github.com/Dharaniteja19/Altium-PCB-Portfolio#'+b.title.toLowerCase().replaceAll(' ','-');
+ img.alt=b.title+' — '+layers[layer];img.src=b[layer];
+ layerButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===layer)));
+ el('saveview').href=b[layer];el('saveview').download=b.slug+'-'+layer+'.png';
+ el('paths').innerHTML=[b.project,b.schematic,b.layout].map(x=>'<code>'+x+'</code>').join('')+'<p>Saved design rule check · '+b.date+'</p>';
+ if(animate&&!noMotion())img.animate([{transform:animate==='flip'?'rotateY(85deg)':'translateY(16px) scale(.95)',opacity:.25},{transform:'none',opacity:1}],{duration:490,easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+tabs.forEach((t,i)=>t.onclick=()=>{index=i;layer='top';draw('switch')});
+layerButtons.forEach(btn=>btn.onclick=()=>{layer=btn.dataset.layer;draw('flip')});
+el('zoom').onclick=()=>{if(!img.src) return;el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});el('large').alt=img.alt;el('caption').textContent=img.alt;el('viewer').showModal()};
+img.onclick=()=>el('zoom').click();draw();
+const hero=document.querySelector('.hero figure'),art=hero.querySelector('svg');
+hero.onpointermove=e=>{if(noMotion()||e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();art.style.transform='rotateX('+(0.5-(e.clientY-r.top)/r.height)*14+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*16+'deg)'};
+hero.tabIndex=0;
+hero.setAttribute('aria-label','Chip illustration. Use arrow keys to tilt, Home to reset.');
+hero.onkeydown=e=>{
+ if(e.target!==hero||noMotion())return;
+ const pose={ArrowLeft:'rotateY(-18deg)',ArrowRight:'rotateY(18deg)',ArrowUp:'rotateX(18deg)',ArrowDown:'rotateX(-18deg)',Home:''};
+ if(e.key in pose){e.preventDefault();art.style.transform=pose[e.key]}
+};
+hero.onblur=()=>art.style.transform='';
+hero.onpointerleave=()=>art.style.transform='';
+motion.addEventListener('click',()=>{art.style.transform='';if(noMotion())img.getAnimations().forEach(a=>a.cancel())});
+const belt=document.querySelector('.belt');
+const copy=belt.firstElementChild.cloneNode(true);
+copy.setAttribute('aria-hidden','true');
+belt.append(copy);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const glow=el('glow'),cursor=el('caseCursor');
+const covers=[...document.querySelectorAll('.cover')];
+let pending=0,point=null;
+function frame(){
+ pending=0;
+ const still=noMotion();
+ const progress=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const offsets=still?[]:covers.map(node=>{
+  const r=node.getBoundingClientRect();
+  return Math.max(-1,Math.min(1,(innerHeight-r.top*2-r.height)/(innerHeight+r.height)))*r.width*.026;
+ });
+ el('progress').style.transform='scaleX('+progress+')';
+ offsets.forEach((v,i)=>covers[i].style.setProperty('--offset',v+'px'));
+ const active=point&&fine.matches&&!still;
+ const over=active&&document.elementFromPoint(point.x,point.y)?.closest('.cover a');
+ document.body.classList.toggle('tracking',!!over);
+ glow.style.opacity=active?'1':'0';
+ cursor.style.opacity=over?'1':'0';
+ if(active){
+  glow.style.transform='translate3d('+(point.x-270)+'px,'+(point.y-270)+'px,0)';
+  cursor.style.transform='translate3d('+Math.min(innerWidth-128,point.x+10)+'px,'+Math.min(innerHeight-55,point.y+10)+'px,0)';
+ }
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(frame)}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!noMotion()){point={x:e.clientX,y:e.clientY};schedule()}},{passive:true});
+function clearPointer(){point=null;schedule()}
+document.documentElement.addEventListener('pointerleave',clearPointer);
+addEventListener('blur',clearPointer);
+for(const type of ['scroll','resize','load','toggle'])addEventListener(type,schedule,{passive:true,capture:true});
+function syncPreference(){
+ pause(reduce.matches);
+ motion.hidden=reduce.matches;
+ art.style.transform='';
+ if(reduce.matches)img.getAnimations().forEach(a=>a.cancel());
+ clearPointer();
+}
+reduce.addEventListener('change',syncPreference);
+motion.addEventListener('click',clearPointer);
+syncPreference();
+if('IntersectionObserver' in window&&!reduce.matches){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.remove('waiting');
+   observer.unobserve(entry.target);
+  }
+ });
+ document.querySelectorAll('.row,.cover,.projects .panel,.lab,.about').forEach(node=>{
+  if(node.getBoundingClientRect().top>=innerHeight){
+   node.classList.add('reveal','waiting');
+   observer.observe(node);
+  }
+ });
+}
+
+const viewer=el('viewer');
+function cycle(step){
+ const next=(index*3+layerButtons.findIndex(btn=>btn.dataset.layer===layer)+step+9)%9;
+ index=Math.floor(next/3);
+ layer=layerButtons[next%3].dataset.layer;
+ draw();
+ el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});
+ el('large').alt=el('caption').textContent=img.alt;
+}
+el('prev').onclick=()=>cycle(-1);
+el('next').onclick=()=>cycle(1);
+document.addEventListener('keydown',e=>{
+ if(viewer.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}
+});
+const expand=el('expand');
+expand.hidden=!document.fullscreenEnabled;
+expand.onclick=async()=>{
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await el('large').requestFullscreen();
+ }catch{expand.hidden=true}
+};
+el('large').addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
+const theme=el('theme');
+function setTheme(light){
+ document.body.classList.toggle('light',light);
+ theme.setAttribute('aria-pressed',String(light));theme.textContent=light?'Dark mode':'Light mode';theme.setAttribute('aria-label','Light mode');
+}
+try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
+theme.onclick=()=>{
+ const light=!document.body.classList.contains('light');
+ setTheme(light);
+ try{localStorage.setItem('mdt-theme',light?'light':'dark')}catch{}
+};
+</script></body></html>

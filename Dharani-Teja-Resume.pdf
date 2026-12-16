@@ -1,0 +1,151 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 595 842 ]
+/Parent 2 0 R
+/Annots [ 5 0 R 6 0 R 7 0 R ]
+/Contents 8 0 R
+>>
+endobj
+5 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 40 734 195 751 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (mailto\072dharaniteja19\100gmail\056com)
+>>
+/P 4 0 R
+>>
+endobj
+6 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 219 734 359 751 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Dharaniteja19)
+>>
+/P 4 0 R
+>>
+endobj
+7 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 375 734 555 751 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057www\056linkedin\056com\057in\057dharanitejamamillapally\057)
+>>
+/P 4 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 3301
+>>
+stream
+0.03 0.08 0.12 rg 0 717 595 125 re f
+0.82 1 0 rg 0 713 595 4 re f
+1 1 1 rg BT /B 29 Tf 40 792 Td (M.Dharani Teja) Tj ET
+.82 1 0 rg BT /R 12 Tf 40 768 Td (Digital design   /   FPGA implementation   /   Embedded systems) Tj ET
+1 1 1 rg BT /R 10 Tf 40 738 Td (dharaniteja19@gmail.com) Tj ET
+1 1 1 rg BT /R 10 Tf 219 738 Td (GitHub / Dharaniteja19) Tj ET
+1 1 1 rg BT /R 10 Tf 375 738 Td (LinkedIn / dharanitejamamillapally) Tj ET
+.04 .37 .34 rg BT /B 11 Tf 40 682 Td (EDUCATION) Tj ET
+.8 .84 .86 RG 40 675 m 555 675 l S
+.12 .16 .21 rg BT /B 14 Tf 40 653 Td (IIITDM Kurnool) Tj ET
+.12 .16 .21 rg BT /B 10 Tf 424 653 Td (Expected graduation 2028) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 40 633 Td (B.Tech in Electronics and Communication Engineering) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 40 616 Td (Minor in Robotics and Automation) Tj ET
+.04 .37 .34 rg BT /B 11 Tf 40 580 Td (SELECTED ENGINEERING PROJECTS) Tj ET
+.8 .84 .86 RG 40 573 m 555 573 l S
+.12 .16 .21 rg BT /B 12 Tf 40 551 Td (QC-LDPC decoder  /  ZedBoard, Vivado, Cadence) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 531 Td (Worked on the minimum and second-minimum check node unit for a 648-bit, rate-1/2 decoder.) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 515 Td (The 14-core FPGA design met a 7 ns decoder period \(142.857 MHz\) after routing, with) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 499 Td (+0.172 ns setup slack and +0.023 ns hold slack.) Tj ET
+.12 .16 .21 rg BT /B 12 Tf 40 461 Td (8-bit Harvard processor  /  Verilog, Icarus Verilog, GitHub Actions) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 441 Td (Co-developed a processor with separate instruction and data memories. Corrected subtraction) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 425 Td (and unsigned division. Verified 17 opcodes in a 32-instruction program and tested all 65,536) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 409 Td (operand pairs for subtraction, multiplication and division.) Tj ET
+.12 .16 .21 rg BT /B 12 Tf 40 371 Td (Monkey Guard  /  Raspberry Pi, Python, YOLOv8, OpenCV) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 351 Td (Built a camera-based alert system that requires five seconds of continuous detection.) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 335 Td (Automated tests cover the alert timer, label handling, blank-frame inference and audio decoding.) Tj ET
+.12 .16 .21 rg BT /B 12 Tf 40 296 Td (Analog PCB design  /  Altium Designer, KiCad) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 276 Td (Designed a battery monitor, an adjustable LM317 supply and a triangle-wave generator.) Tj ET
+.12 .16 .21 rg BT /R 10.6 Tf 40 260 Td (Reviewed placement, routing and saved design-rule reports for all three two-layer boards.) Tj ET
+.04 .37 .34 rg BT /B 11 Tf 40 218 Td (TECHNICAL SKILLS) Tj ET
+.8 .84 .86 RG 40 211 m 555 211 l S
+.12 .16 .21 rg BT /B 11 Tf 40 186 Td (RTL and verification) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 182 186 Td (Verilog, Icarus Verilog, GTKWave, SimVision) Tj ET
+.12 .16 .21 rg BT /B 11 Tf 40 161 Td (FPGA and ASIC) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 182 161 Td (Zynq-7000, Vivado, Genus, Innovus, OpenLane, SKY130) Tj ET
+.12 .16 .21 rg BT /B 11 Tf 40 136 Td (Embedded systems) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 182 136 Td (Python, Raspberry Pi, ESP32, OpenCV) Tj ET
+.12 .16 .21 rg BT /B 11 Tf 40 111 Td (PCB design) Tj ET
+.12 .16 .21 rg BT /R 11 Tf 182 111 Td (Altium Designer, KiCad) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+0000000435 00000 n 
+0000000614 00000 n 
+0000000802 00000 n 
+0000001019 00000 n 
+trailer
+<<
+/Size 9
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+4372
+%%EOF
