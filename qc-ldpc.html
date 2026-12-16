@@ -39,13 +39,13 @@ nav a,footer a{padding:10px 0}
 .hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding-block:clamp(66px,7vw,120px)}
 .hero .mono{display:flex;align-items:center;gap:12px}
 .hero .mono:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--lime)}
-h1{font-size:clamp(64px,9.4vw,162px);line-height:.92;margin:30px 0;letter-spacing:-.084em}
+h1{font-size:clamp(58px,8.45vw,146px);line-height:.92;margin:30px 0;letter-spacing:-.072em}
 .mask{display:block;overflow:hidden;padding:.08em .08em .12em 0;margin:-.08em 0 -.12em}
 .mask>span{display:block;animation:enter .95s var(--ease) both}
 .mask+ .mask>span{animation-delay:.13s}
 @keyframes enter{from{transform:translate3d(0,115%,0)}}
 h1 i{color:var(--lime);font-style:normal}
-.role{color:var(--text);font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;line-height:1.2}
+.role{color:var(--text);font-size:clamp(19px,1.85vw,29px);letter-spacing:-.04em;line-height:1.2}
 .intro{margin:16px 0 28px;max-width:49ch}
 .actions,.tags,.chooser{flex-wrap:wrap}
 .primary{background:var(--lime);border-radius:40px;color:#111;font-weight:600;padding:15px 23px}
@@ -64,8 +64,8 @@ figure svg{display:block;width:100%;transition:transform .45s var(--ease)}
 @keyframes roll{to{transform:translate3d(-50%,0,0)}}
 main>section:not(.hero){margin-top:clamp(84px,10vw,170px)}
 .row{margin-bottom:40px;align-items:baseline}
-h2{font-size:clamp(45px,6vw,102px)}
-h3{font-size:clamp(30px,3.1vw,53px);margin:12px 0 18px}
+h2{font-size:clamp(41px,5.4vw,92px)}
+h3{font-size:clamp(28px,2.85vw,48px);margin:12px 0 18px}
 .projects,.processor,.lab,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .projects{align-items:start}
 article,.lab,dialog{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;flex-wrap:wrap}
 @media(max-width:700px){
  header{height:72px;gap:8px}.mark{font-size:18px;gap:5px}.mark svg{width:22px}nav{font-size:13px;gap:13px}
  .hero{grid-template-columns:100%;padding:52px 0 30px;gap:28px}
- h1{font-size:16vw;margin:24px 0}.role{font-size:5.55vw}
+ h1{font-size:14.5vw;margin:24px 0}.role{font-size:5.55vw}
  .actions{gap:17px;font-size:14px}.primary{padding:14px 16px}.primary span{margin-left:6px}
  .chooser button,.layers button{font-size:12px;padding:11px 10px}
  .marquee span{padding-block:16px}.belt span:after{margin-inline:22px}
@@ -155,7 +155,7 @@ html:has(.paused){scroll-behavior:auto}
 .skip{position:absolute;top:-120px;left:12px;z-index:10;background:var(--lime);color:black;padding:14px}.skip:focus{top:10px}
 .studies:not(:has(.study:target)){display:none}
 .study{display:none}.study:target{display:block}
-.study h2,#contact h2{margin:18px 0 26px;font-size:clamp(36px,5vw,78px)}
+.study h2,#contact h2{margin:18px 0 26px;font-size:clamp(33px,4.5vw,70px)}
 .study p{max-width:72ch}.return{display:inline-block;margin-top:24px;color:var(--lime)}
 .stats,.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
 .stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;font-size:clamp(24px,3vw,48px);letter-spacing:-.05em;color:var(--lime)}
@@ -185,16 +185,19 @@ body.light{color-scheme:light;--bg:#fafaf6;--surface:#fff;--text:#121416;--muted
 #achievements .stats div{font-size:clamp(22px,2.5vw,38px)}
 #achievements span{margin-top:14px;line-height:1.65}
 #about .experience p{padding:14px 0;border-top:1px solid var(--line)}
-#about h2,#skills h2,#achievements h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:32px}
+#about h2,#skills h2,#achievements h2{font-size:clamp(35px,4.2vw,66px);margin-bottom:32px}
 #theme{font-size:13px;padding:9px 14px}
 #large{height:min(64vh,760px);object-fit:contain}
 #viewer:has(#large:fullscreen){overflow:hidden}
-.case{max-width:1080px;margin:70px auto 100px}.case h1{font-size:clamp(46px,7vw,100px);line-height:1.06}
+.case{max-width:1080px;margin:70px auto 100px}.case h1{font-size:clamp(41px,6.3vw,90px);line-height:1.06}
 .case p{margin:18px 0;font-size:18px;max-width:68ch}.case .actions{margin-top:46px}
 .case .trace{margin:32px 0}.case .graphic{margin:32px 0}
 @media(max-width:850px){#skills .tools{grid-template-columns:1fr}.tools svg{margin-bottom:12px}#theme{font-size:12px;padding:7px}nav{gap:12px}}
 @media(max-width:650px){header{flex-wrap:wrap;height:auto;padding:14px 0}header nav{order:3;width:100%;justify-content:space-between}header nav a{padding:6px 0}.hero{padding-top:36px}.hero .mono{font-size:10px}.stage{min-width:0}#viewer{padding:12px}#large{height:54vh}.case{margin-top:36px}}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+@media(min-width:851px){#skills .tools{grid-template-columns:repeat(2,minmax(0,1fr))}.projects .eagle .cover{display:grid;align-content:center;background:#0d1831}}
+ .case .graphic{max-width:780px;border-radius:16px}.case .primary{display:inline-block}
+ .light .case .primary:hover{color:white}.hero figure:focus-visible{outline:2px solid var(--lime)}
+ </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="QC-LDPC decoder | M.Dharani Teja"><meta property="og:description" content="Explore a 14-core decoder, an 8-bit processor, embedded vision and three analog PCB designs.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M.Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/decoder-layout.png"><meta property="og:image:alt" content="Decoder layout in Innovus"><meta name="twitter:card" content="summary_large_image"></head><body><div class="wrap"><header><a class="mark" href="index.html">MDT</a><a href="index.html#work">← All projects</a></header><main class="case"><small>QC-LDPC decoder</small><br><small>01 / Implementation report</small><h1>Closing timing at 7 ns</h1><p>A 648-bit, rate-1/2 decoder on ZedBoard. I worked on the check node unit, which finds the two smallest input magnitudes needed to update each message.</p>
 <p>The ZedBoard supplies a 100 MHz reference. An MMCM generates the decoder clock. The routed design met both setup and hold checks at the 7 ns target.</p>

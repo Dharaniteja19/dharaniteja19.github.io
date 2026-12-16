@@ -39,13 +39,13 @@ nav a,footer a{padding:10px 0}
 .hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding-block:clamp(66px,7vw,120px)}
 .hero .mono{display:flex;align-items:center;gap:12px}
 .hero .mono:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--lime)}
-h1{font-size:clamp(64px,9.4vw,162px);line-height:.92;margin:30px 0;letter-spacing:-.084em}
+h1{font-size:clamp(58px,8.45vw,146px);line-height:.92;margin:30px 0;letter-spacing:-.072em}
 .mask{display:block;overflow:hidden;padding:.08em .08em .12em 0;margin:-.08em 0 -.12em}
 .mask>span{display:block;animation:enter .95s var(--ease) both}
 .mask+ .mask>span{animation-delay:.13s}
 @keyframes enter{from{transform:translate3d(0,115%,0)}}
 h1 i{color:var(--lime);font-style:normal}
-.role{color:var(--text);font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;line-height:1.2}
+.role{color:var(--text);font-size:clamp(19px,1.85vw,29px);letter-spacing:-.04em;line-height:1.2}
 .intro{margin:16px 0 28px;max-width:49ch}
 .actions,.tags,.chooser{flex-wrap:wrap}
 .primary{background:var(--lime);border-radius:40px;color:#111;font-weight:600;padding:15px 23px}
@@ -64,8 +64,8 @@ figure svg{display:block;width:100%;transition:transform .45s var(--ease)}
 @keyframes roll{to{transform:translate3d(-50%,0,0)}}
 main>section:not(.hero){margin-top:clamp(84px,10vw,170px)}
 .row{margin-bottom:40px;align-items:baseline}
-h2{font-size:clamp(45px,6vw,102px)}
-h3{font-size:clamp(30px,3.1vw,53px);margin:12px 0 18px}
+h2{font-size:clamp(41px,5.4vw,92px)}
+h3{font-size:clamp(28px,2.85vw,48px);margin:12px 0 18px}
 .projects,.processor,.lab,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .projects{align-items:start}
 article,.lab,dialog{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;flex-wrap:wrap}
 @media(max-width:700px){
  header{height:72px;gap:8px}.mark{font-size:18px;gap:5px}.mark svg{width:22px}nav{font-size:13px;gap:13px}
  .hero{grid-template-columns:100%;padding:52px 0 30px;gap:28px}
- h1{font-size:16vw;margin:24px 0}.role{font-size:5.55vw}
+ h1{font-size:14.5vw;margin:24px 0}.role{font-size:5.55vw}
  .actions{gap:17px;font-size:14px}.primary{padding:14px 16px}.primary span{margin-left:6px}
  .chooser button,.layers button{font-size:12px;padding:11px 10px}
  .marquee span{padding-block:16px}.belt span:after{margin-inline:22px}
@@ -155,7 +155,7 @@ html:has(.paused){scroll-behavior:auto}
 .skip{position:absolute;top:-120px;left:12px;z-index:10;background:var(--lime);color:black;padding:14px}.skip:focus{top:10px}
 .studies:not(:has(.study:target)){display:none}
 .study{display:none}.study:target{display:block}
-.study h2,#contact h2{margin:18px 0 26px;font-size:clamp(36px,5vw,78px)}
+.study h2,#contact h2{margin:18px 0 26px;font-size:clamp(33px,4.5vw,70px)}
 .study p{max-width:72ch}.return{display:inline-block;margin-top:24px;color:var(--lime)}
 .stats,.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
 .stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;font-size:clamp(24px,3vw,48px);letter-spacing:-.05em;color:var(--lime)}
@@ -185,24 +185,27 @@ body.light{color-scheme:light;--bg:#fafaf6;--surface:#fff;--text:#121416;--muted
 #achievements .stats div{font-size:clamp(22px,2.5vw,38px)}
 #achievements span{margin-top:14px;line-height:1.65}
 #about .experience p{padding:14px 0;border-top:1px solid var(--line)}
-#about h2,#skills h2,#achievements h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:32px}
+#about h2,#skills h2,#achievements h2{font-size:clamp(35px,4.2vw,66px);margin-bottom:32px}
 #theme{font-size:13px;padding:9px 14px}
 #large{height:min(64vh,760px);object-fit:contain}
 #viewer:has(#large:fullscreen){overflow:hidden}
-.case{max-width:1080px;margin:70px auto 100px}.case h1{font-size:clamp(46px,7vw,100px);line-height:1.06}
+.case{max-width:1080px;margin:70px auto 100px}.case h1{font-size:clamp(41px,6.3vw,90px);line-height:1.06}
 .case p{margin:18px 0;font-size:18px;max-width:68ch}.case .actions{margin-top:46px}
 .case .trace{margin:32px 0}.case .graphic{margin:32px 0}
 @media(max-width:850px){#skills .tools{grid-template-columns:1fr}.tools svg{margin-bottom:12px}#theme{font-size:12px;padding:7px}nav{gap:12px}}
 @media(max-width:650px){header{flex-wrap:wrap;height:auto;padding:14px 0}header nav{order:3;width:100%;justify-content:space-between}header nav a{padding:6px 0}.hero{padding-top:36px}.hero .mono{font-size:10px}.stage{min-width:0}#viewer{padding:12px}#large{height:54vh}.case{margin-top:36px}}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+@media(min-width:851px){#skills .tools{grid-template-columns:repeat(2,minmax(0,1fr))}.projects .eagle .cover{display:grid;align-content:center;background:#0d1831}}
+ .case .graphic{max-width:780px;border-radius:16px}.case .primary{display:inline-block}
+ .light .case .primary:hover{color:white}.hero figure:focus-visible{outline:2px solid var(--lime)}
+ </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="M.Dharani Teja | RTL, FPGA and embedded systems"><meta property="og:description" content="Explore a 14-core decoder, an 8-bit processor, embedded vision and three analog PCB designs.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M.Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#work">Skip to projects</a><div id="glow" aria-hidden="true"></div><div id="caseCursor" aria-hidden="true">View Case ↗</div><div id="progress"></div><div class="wrap">
 <header><a class="mark" href="#top" aria-label="M.Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
 <nav><a href="#work">Projects</a><a href="#boards">PCBs</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-pressed="false">Light mode</button></header>
 <main><section class="hero"><div><div class="mono">ECE · IIITDM Kurnool · Class of 2028</div>
 <h1 aria-label="M.Dharani Teja"><span class="mask"><span>M.Dharani</span></span> <span class="mask"><span>Teja<i>.</i></span></span></h1><p class="role">RTL design, FPGA &amp; embedded systems</p>
-<p class="intro">I design circuits in Verilog, test them on ZedBoard and route analog boards in Altium Designer. My projects span wireless decoding, embedded vision and PCB design.</p>
-<div class="actions"><a class="primary" href="#work">Explore projects <span>↓</span></a><a class="ext" href="Dharani-Teja-Resume.pdf" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></div>
+<p class="intro">I design circuits in Verilog, test them on ZedBoard and route analog boards in Altium Designer. I also build embedded vision tools and browser applications.</p>
+<div class="actions"><a class="primary" href="#work">Explore projects <span>↓</span></a><a class="ext" href="Dharani-Teja-Resume.pdf?v=7" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></div>
 <figure><svg viewBox="0 0 560 464" role="img" aria-label="An isometric graphite integrated circuit with animated signals moving along its traces">
 <defs>
 <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#333336"/></pattern>
@@ -223,7 +226,7 @@ body.light{color-scheme:light;--bg:#fafaf6;--surface:#fff;--text:#121416;--muted
 <g fill="#D4FF00" font-family="monospace"><circle cx="-96" cy="-95" r="5"/><text x="-84" y="24" font-size="76" font-weight="bold" letter-spacing="4">MDT</text><text x="-80" y="57" font-size="15" letter-spacing="3">FPGA • RTL</text></g></g></svg>
 <button id="motion" type="button" aria-label="Pause animations">Ⅱ Pause</button></figure></section>
 <div class="marquee" role="group" aria-label="Skills"><div class="belt"><div><span>Verilog</span><span>FPGA design</span><span>RTL verification</span><span>ZedBoard</span><span>Altium Designer</span><span>Embedded vision</span><span>KiCad</span><span>Vivado</span><span>ASIC implementation</span><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span></div></div></div>
-<section id="work"><div class="row"><h2>Selected projects</h2><small>FPGA, embedded vision &amp; CPU verification</small></div>
+<section id="work"><div class="row"><h2>Selected projects</h2><small>Hardware &amp; software</small></div>
 <div class="projects">
 <article><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 210" role="img" aria-label="Illustrative digital timing traces on a blue grid"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#ffffff" opacity=".13" fill="none"/></pattern></defs><rect width="560" height="210" fill="#143dbd"/><rect width="560" height="210" fill="url(#grid)"/><g fill="#eef6ff" font-family="monospace" font-size="14"><text x="24" y="56">CLK</text><text x="24" y="111">DATA</text><text x="24" y="166">VALID</text></g><g fill="none" stroke="white" stroke-width="3"><path id="clk"/><path d="M96 120H160V92H260V120H344V92H396V120H480V92H560"/><path stroke="#88f4d9" d="M96 175H208V147H432V175H560"/></g><path d="M344 0V210" stroke="#ffe773" stroke-dasharray="5 5"/></svg>
 </div></div><a href="qc-ldpc.html" aria-label="View case · QC-LDPC decoder"></a></div><div class="panel"><small>01 / FPGA · Digital communications</small><h3>QC-LDPC decoder</h3><p>A 648-bit, rate-1/2 decoder on ZedBoard. I worked on the check node unit, which finds the two smallest input magnitudes needed to update each message.</p>
@@ -239,18 +242,22 @@ body.light{color-scheme:light;--bg:#fafaf6;--surface:#fff;--text:#121416;--muted
 <div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div>
 </div></div><a href="harvard-processor.html" aria-label="View case · 8-bit Harvard processor"></a></div><div class="panel"><small>03 / RTL verification</small><h3>8-bit Harvard processor</h3><p>I co-developed this processor and verified all 17 opcodes. The arithmetic tests cover every pair of 8-bit operands. The core fetches 32-bit instructions from a separate program memory and operates on 8-bit data.</p><div class="tags"><span>Verilog</span><span>Icarus Verilog</span><span>GitHub Actions</span></div>
 <details><summary>What did the test catch?</summary><p>Reading R12 before the load completed returned an unknown value. The test now waits for writeback. A separate check caught a subtractor that returned 0 for 253 − 3. The corrected circuit returns 250. A mismatch fails the run.</p></details>
-<div class="actions"><a class="ext" href="harvard-processor.html">Read verification results</a></div></div></article></div></section>
+<div class="actions"><a class="ext" href="harvard-processor.html">Read verification results</a></div></div></article><article class="processor eagle"><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 320" role="img" aria-label="Illustration of the Eagle OS desktop and Notepad window"><defs><linearGradient id="ocean" x2=".85" y2="1"><stop stop-color="#121544"/><stop offset=".45" stop-color="#245da3"/><stop offset="1" stop-color="#087d83"/></linearGradient></defs><rect width="560" height="320" fill="url(#ocean)"/><path d="M-10 245 Q120 36 292 163 T590 52" fill="none" stroke="#76f5ed" opacity=".22" stroke-width="59"/><rect x="133" y="52" width="326" height="202" rx="12" fill="#061226" opacity=".4"/><rect x="126" y="45" width="326" height="202" rx="12" fill="#101c31"/><g font-family="Arial" fill="white"><text x="145" y="69" font-size="13">Notepad</text><text x="380" y="69">−　□　×</text><path stroke="#32465d" d="M126 82h326"/><text x="147" y="130" font-size="37" font-weight="700">Eagle OS</text><text x="149" y="157" font-size="15" fill="#b4cde7">A desktop in one HTML file.</text><path stroke="#d4ff00" stroke-width="2" d="M150 171v18"/><path fill="#ffd26d" d="M43 55h15l5 5h22v27H43Z"/><text x="35" y="105" font-size="12">Documents</text><rect y="270" width="560" height="50" fill="#071427" opacity=".85"/><g fill="#78c6ff"><path d="M34 286h8v8h-8z M44 286h8v8h-8z M34 296h8v8h-8z M44 296h8v8h-8z"/></g><text x="74" y="300" font-size="14">Start</text><text x="465" y="300" font-size="13">12:45 PM</text></g></svg></div></div><a href="eagle-os.html" aria-label="View case · Eagle OS"></a></div>
+<div class="panel"><small>04 / Frontend development</small><h3>Eagle OS</h3><p>A browser desktop built with Team StarLiners. Create files, edit notes and export a working copy of the desktop as a single HTML file.</p>
+<div class="tags"><span>JavaScript</span><span>HTML &amp; CSS</span><span>GitHub Actions</span></div>
+<details><summary>What travels with a copy?</summary><p>Saved files and settings travel with the desktop. Unsaved edits and the Recycle Bin stay behind. The demo login does not encrypt the exported files.</p></details>
+<div class="actions"><a class="primary" href="https://dharaniteja19.github.io/Self-replecating-web-os/">Launch Eagle OS ↗</a><a class="ext" href="eagle-os.html">Case study</a><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os">GitHub</a></div></div></article></div></section>
 <section id="boards">
 <div class="row"><h2>PCB design lab</h2><small>Altium Designer / 3 boards</small></div>
 <div class="chooser" role="group" aria-label="Choose a PCB"><button aria-pressed="true">Battery monitor</button><button aria-pressed="false">LM317 supply</button><button aria-pressed="false">Triangle wave</button></div>
 <div class="lab"><div class="stage"><small id="side"></small><img id="pcb" loading="lazy" decoding="async" alt="Battery monitor front"><div class="layers" role="group" aria-label="Board view"><button data-layer="top">3D view</button><button data-layer="bot">Reverse</button><button data-layer="assembly">Overhead</button></div><button id="zoom" aria-label="Enlarge board" title="Enlarge board">⤢</button></div>
 <div class="panel" aria-live="polite"><small id="device"></small><h3 id="name"></h3><p id="desc"></p><div id="specs"></div><p id="notes"></p><a class="ext" id="study" href="https://github.com/Dharaniteja19/Altium-PCB-Portfolio">Design notes</a> &nbsp; <a class="ext" id="saveview">Save PNG</a><details id="files"><summary>Project files</summary><div id="paths"></div></details></div></div>
 <dialog id="viewer"><form method="dialog"><button aria-label="Close preview">Close ×</button></form><span id="caption"></span><img id="large" alt=""><div class="actions"><button id="prev" aria-label="Previous PCB view">←</button><button id="expand">Fullscreen</button><button id="next" aria-label="Next PCB view">→</button></div></dialog><p id="readout">Rendered in KiCad from the original Altium PCB documents and embedded STEP models. Some components appear as footprints only. Dimensions are approximate. DRC counts come from saved Altium reports and do not verify electrical performance.</p></section>
-<section id="skills"><h2>Technical expertise</h2><div class="tools"><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18H10V6H22V32H34V11H45"/></svg><b>RTL design &amp; verification</b><span>Verilog, Icarus Verilog, GTKWave</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 10H38V38H10ZM18 18H30V30H18ZM18 3V10M30 3V10M18 38V45M30 38V45M3 18H10M3 30H10M38 18H45M38 30H45"/></svg><b>FPGA &amp; ASIC implementation</b><span>Vivado, Cadence Genus, Innovus, OpenLane, SKY130</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4H44V44H4ZM12 36V25L23 14H36M21 36V30L30 21H36M29 36H36V29"/></svg><b>Embedded systems &amp; PCB design</b><span>Raspberry Pi, ESP32, KiCad, Altium Designer</span></div></div></section><section id="about"  class="about"><div><small>Education · 2028</small><h2>Education &amp; experience</h2><p>I’m pursuing a B.Tech in Electronics and Communication Engineering at IIITDM Kurnool, with a minor in Robotics and Automation.</p><p>I’m interested in what happens between a working simulation and a physical circuit, especially how pipelining changes timing, area and latency.</p></div>
+<section id="skills"><h2>Technical expertise</h2><div class="tools"><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18H10V6H22V32H34V11H45"/></svg><b>RTL design &amp; verification</b><span>Verilog, Icarus Verilog, GTKWave</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 10H38V38H10ZM18 18H30V30H18ZM18 3V10M30 3V10M18 38V45M30 38V45M3 18H10M3 30H10M38 18H45M38 30H45"/></svg><b>FPGA &amp; ASIC implementation</b><span>Vivado, Cadence Genus, Innovus, OpenLane, SKY130</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4H44V44H4ZM12 36V25L23 14H36M21 36V30L30 21H36M29 36H36V29"/></svg><b>Embedded systems &amp; PCB design</b><span>Raspberry Pi, ESP32, KiCad, Altium Designer</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 14L5 24l11 10M32 14l11 10-11 10M28 6l-8 36"/></svg><b>Programming &amp; frontend development</b><span>C, Python, MATLAB, HTML, CSS, JavaScript</span></div></div></section><section id="about"  class="about"><div><small>Education · 2028</small><h2>Education &amp; experience</h2><p>I’m pursuing a B.Tech in Electronics and Communication Engineering at IIITDM Kurnool, with a minor in Robotics and Automation.</p><p>I’m interested in what happens between a working simulation and a physical circuit, especially how pipelining changes timing, area and latency.</p></div>
 <div class="experience"><small>Project experience</small><p>Implemented the min/submin check node unit for a QC-LDPC decoder and reviewed routed timing on ZedBoard.</p><p>Co-developed an 8-bit processor and tested arithmetic edge cases with Icarus Verilog.</p><p>Designed three two-layer analog PCBs and reviewed their Altium design-rule reports.</p></div></section>
 <section id="achievements"><small>Selected results</small><h2>Engineering achievements</h2><div class="stats"><div>7 ns<span>Routed decoder period with positive setup and hold slack</span></div><div>65,536<span>Operand pairs checked per arithmetic operation</span></div><div>3 boards<span>Saved design-rule reports with zero violations</span></div></div></section><section id="contact"><small>Contact / Engineering opportunities</small><h2>Get in touch<i>.</i></h2>
 <a class="email" href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a>
-<div class="actions"><a class="ext" href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn</a><a class="ext" href="https://github.com/Dharaniteja19?tab=repositories">All repositories</a><a class="ext" href="Dharani-Teja-Resume.pdf" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></section></main>
+<div class="actions"><a class="ext" href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn</a><a class="ext" href="https://github.com/Dharaniteja19?tab=repositories">All repositories</a><a class="ext" href="Dharani-Teja-Resume.pdf?v=7" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></section></main>
 <footer><strong>M.Dharani Teja</strong><a class="ext" href="https://github.com/Dharaniteja19">GitHub / Dharaniteja19</a><a href="#top">Back to top ↑</a></footer></div>
 <script>
 const el=id=>document.getElementById(id);
