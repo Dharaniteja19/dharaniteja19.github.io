@@ -3,83 +3,78 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M. Dharani Teja — Digital design & embedded systems</title>
 <meta name="description" content="M. Dharani Teja, ECE student at IIITDM Kurnool. Explore RTL verification, FPGA implementation, analog PCB design and frontend development.">
-<meta name="theme-color" content="#0A0A0C">
-<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07080A">
+<link rel="stylesheet" href="studio.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="M. Dharani Teja | RTL, FPGA and embedded systems"><meta property="og:description" content="Four engineering projects and an interactive gallery of three Altium boards by M. Dharani Teja.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#work">Skip to projects</a><div id="glow" aria-hidden="true"></div><div id="caseCursor" aria-hidden="true">View Case ↗</div><div id="progress"></div><div class="wrap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#work">Skip to projects</a>
+<div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
 <header><a class="mark" href="#top" aria-label="M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
-<nav><a href="#work">Projects</a><a href="#boards">PCBs</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><button id="theme" type="button" aria-pressed="false">Light mode</button></header>
-<main><section class="hero"><div><div class="mono">ECE · IIITDM Kurnool · Class of 2028</div>
-<h1 aria-label="M. Dharani Teja"><span class="mask"><span>M. Dharani</span></span> <span class="mask"><span>Teja<i>.</i></span></span></h1><p class="role">RTL design, FPGA &amp; embedded systems</p>
-<p class="intro">I design circuits in Verilog, test them on ZedBoard and route analog boards in Altium Designer. I also build embedded vision tools and browser applications.</p>
-<div class="actions"><a class="primary" href="#work">Explore projects <span>↓</span></a><a class="ext" href="Dharani-Teja-Resume.pdf?v=7" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></div>
-<figure><svg viewBox="0 0 560 464" role="img" aria-label="An isometric graphite integrated circuit with animated signals moving along its traces">
-<defs>
-<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#333336"/></pattern>
-<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#4a4a50"/><stop offset=".52" stop-color="#242429"/><stop offset="1" stop-color="#101013"/></linearGradient>
-<linearGradient id="edge"><stop stop-color="#515257"/><stop offset=".5" stop-color="#77777b"/><stop offset=".51" stop-color="#26262b"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
-<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
-</defs>
-<rect x="1" y="1" width="558" height="462" fill="url(#dots)"/>
-<g fill="none" stroke="#898990" stroke-width="1.3"><path d="M2 17V2H17M543 2H558V17M2 447V462H17M543 462H558V447"/></g>
-<g transform="translate(280 258) scale(1 .56) rotate(45)"><g id="traces"></g><rect x="-135" y="-115" width="280" height="272" fill="#829428" opacity=".32" filter="url(#blur)"/></g>
-<path fill="url(#edge)" d="M81 217L280 106L479 217V253L280 365L81 253Z"/>
-<path fill="#48484e" d="M81 217L280 105L479 217L280 329Z"/>
-<g transform="translate(280 218) scale(1 .56) rotate(45)" id="pins"></g>
-<path fill="url(#edge)" d="M99 182L280 80L461 182V216L280 318L99 216Z"/>
-<g transform="translate(280 182) scale(1 .56) rotate(45)">
-<rect x="-128" y="-128" width="256" height="256" rx="6" fill="url(#lid)" stroke="#99999c" stroke-width="2"/>
-<rect x="-114" y="-114" width="228" height="228" rx="4" fill="none" stroke="#727376" opacity=".65"/>
-<g fill="#D4FF00" font-family="monospace"><circle cx="-96" cy="-95" r="5"/><text x="-84" y="24" font-size="76" font-weight="bold" letter-spacing="4">MDT</text><text x="-80" y="57" font-size="15" letter-spacing="3">FPGA • RTL</text></g></g></svg>
-<button id="motion" type="button" aria-label="Pause animations">Ⅱ Pause</button></figure></section>
-<div class="marquee" role="group" aria-label="Skills"><div class="belt"><div><span>Verilog</span><span>FPGA design</span><span>RTL verification</span><span>ZedBoard</span><span>Altium Designer</span><span>Embedded vision</span><span>KiCad</span><span>Vivado</span><span>ASIC implementation</span><span>Python</span><span>OpenCV</span><span>Raspberry Pi</span></div></div></div>
-<section id="work"><div class="row"><h2>Selected projects</h2><small>Hardware &amp; software</small></div>
-<div class="projects">
-<article><div class="cover"><div class="parallax"><div class="zoomArt"><img class="chip-layout" src="decoder-layout.png" alt="QC-LDPC decoder core routed in Innovus">
-</div></div><span class="layout-label">ASIC layout · Innovus</span><a href="qc-ldpc.html" aria-label="View case · QC-LDPC decoder"></a></div><div class="panel"><small>01 / FPGA · Digital communications</small><h3>QC-LDPC decoder</h3><p style="color:var(--lime);margin-bottom:14px">14 cores · 142.857 MHz on FPGA</p><p>A 648-bit, rate-1/2 decoder on ZedBoard. I worked on the check node unit, which finds the two smallest input magnitudes needed to update each message.</p>
-<div class="tags"><span>Verilog</span><span>Vivado</span><span>Zynq-7000</span></div>
-<details><summary>Why find two minima?</summary><p>Each outgoing message must exclude its own input. For magnitudes 3, 7 and 5, the output for the first input uses 5. Both others use 3. Tracking the two smallest values and the position of the minimum lets the hardware reuse those comparisons.</p><p>The FPGA implementation uses 14 pipelined check node cores. The repository includes simulation results and Vivado reports.</p></details>
-<div class="actions"><a class="ext" href="qc-ldpc.html">Timing &amp; waveforms</a><a class="ext" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">View repository</a></div></div></article>
-<article><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 210" role="img" aria-label="Illustration of a camera lens and a focus frame"><defs><radialGradient id="lens"><stop stop-color="#050e17"/><stop offset=".42" stop-color="#0c1c29"/><stop offset=".6" stop-color="#026b70"/><stop offset=".7" stop-color="#162d40"/><stop offset=".96" stop-color="#030d1b"/><stop offset="1" stop-color="#466078"/></radialGradient></defs><rect width="560" height="210" fill="#0a1a2c"/><circle cx="280" cy="105" r="118" fill="none" stroke="#274153" stroke-width="14"/><circle cx="280" cy="105" r="90" fill="url(#lens)"/><circle cx="280" cy="105" r="78" stroke="#6c91aa" stroke-dasharray="1 5" stroke-width="7" fill="none"/><ellipse cx="261" cy="78" rx="20" ry="8" transform="rotate(-35 261 78)" fill="#a0ebff" opacity=".48"/><path stroke="#77f3d6" stroke-width="3" fill="none" d="M146 62V30H178M382 30H414V62M146 148V180H178M382 180H414V148M265 105H295M280 90V120"/><text x="24" y="39" fill="#77f3d6" font-family="monospace" font-size="14">● CAM 01</text></svg>
-</div></div><a href="monkey-guard.html" aria-label="View case · Monkey Guard"></a></div><div class="panel"><small>02 / Embedded vision</small><h3>Monkey Guard</h3><p>A Raspberry Pi camera project that waits for five seconds of continuous monkey detection before sounding an alert. Brief sightings reset the timer.</p>
-<div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span></div>
-<details><summary>How does the alarm reset?</summary><p>If a monkey leaves after eight seconds, the alarm sounds for three seconds. It stops after 25 seconds at most and waits for a frame without the target before it can trigger again.</p><p>Automated checks cover alarm logic, labels, CPU inference on blank frames and audio decoding. Field accuracy and physical speaker output require separate tests.</p></details>
-<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/Monkey-Guard">View repository</a><a class="ext" href="https://github.com/Dharaniteja19/Monkey-Guard/actions/runs/49486146154">Test results</a><a class="ext" href="monkey-guard.html">Alarm sequence</a></div></div></article>
-<article class="processor"><div class="cover"><div class="parallax"><div class="zoomArt"><div class="trace" aria-label="Processor test results"><small>ICARUS VERILOG / FIRST 14 OF 32 INSTRUCTIONS</small><strong>Program trace &nbsp; <b>PASS</b></strong>
-<div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div>
-</div></div><a href="harvard-processor.html" aria-label="View case · 8-bit Harvard processor"></a></div><div class="panel"><small>03 / RTL verification</small><h3>8-bit Harvard processor</h3><p>I co-developed this processor and verified all 17 opcodes. The arithmetic tests cover every pair of 8-bit operands. The core fetches 32-bit instructions from a separate program memory and operates on 8-bit data.</p><div class="tags"><span>Verilog</span><span>Icarus Verilog</span><span>GitHub Actions</span></div>
-<details><summary>What did the test catch?</summary><p>Reading R12 before the load completed returned an unknown value. The test now waits for writeback. A separate check caught a subtractor that returned 0 for 253 − 3. The corrected circuit returns 250. A mismatch fails the run.</p></details>
-<div class="actions"><a class="ext" href="harvard-processor.html">Read verification results</a></div></div></article><article class="processor eagle"><div class="cover"><div class="parallax"><div class="zoomArt"><svg class="graphic" viewBox="0 0 560 320" role="img" aria-label="Illustration of the Eagle OS desktop and Notepad window"><defs><linearGradient id="ocean" x2=".85" y2="1"><stop stop-color="#121544"/><stop offset=".45" stop-color="#245da3"/><stop offset="1" stop-color="#087d83"/></linearGradient></defs><rect width="560" height="320" fill="url(#ocean)"/><path d="M-10 245 Q120 36 292 163 T590 52" fill="none" stroke="#76f5ed" opacity=".22" stroke-width="59"/><rect x="133" y="52" width="326" height="202" rx="12" fill="#061226" opacity=".4"/><rect x="126" y="45" width="326" height="202" rx="12" fill="#101c31"/><g font-family="Arial" fill="white"><text x="145" y="69" font-size="13">Notepad</text><text x="380" y="69">−　□　×</text><path stroke="#32465d" d="M126 82h326"/><text x="147" y="130" font-size="37" font-weight="700">Eagle OS</text><text x="149" y="157" font-size="15" fill="#b4cde7">A desktop in one HTML file.</text><path stroke="#d4ff00" stroke-width="2" d="M150 171v18"/><path fill="#ffd26d" d="M43 55h15l5 5h22v27H43Z"/><text x="35" y="105" font-size="12">Documents</text><rect y="270" width="560" height="50" fill="#071427" opacity=".85"/><g fill="#78c6ff"><path d="M34 286h8v8h-8z M44 286h8v8h-8z M34 296h8v8h-8z M44 296h8v8h-8z"/></g><text x="74" y="300" font-size="14">Start</text><text x="465" y="300" font-size="13">12:45 PM</text></g></svg></div></div><a href="eagle-os.html" aria-label="View case · Eagle OS"></a></div>
-<div class="panel"><small>04 / Frontend development</small><h3>Eagle OS</h3><p>A browser desktop built with Team StarLiners. Create files, edit notes and export a working copy of the desktop as a single HTML file.</p>
-<div class="tags"><span>JavaScript</span><span>HTML &amp; CSS</span><span>GitHub Actions</span></div>
-<details><summary>What travels with a copy?</summary><p>Saved files and settings travel with the desktop. Unsaved edits and the Recycle Bin stay behind. The demo login does not encrypt the exported files.</p></details>
-<div class="actions"><a class="primary" href="https://dharaniteja19.github.io/Self-replecating-web-os/">Launch Eagle OS ↗</a><a class="ext" href="eagle-os.html">Case study</a><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os">GitHub</a></div></div></article></div></section>
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#education">About</a><a href="#boards">PCBs</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="byline"><svg id="traces" width="36" height="16" aria-hidden="true"><path d="M0 13h8V3h10v10h9V8h6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="8" r="3"/></svg>M. Dharani Teja</div>
+<h1>RTL TO<br><em>SILICON.</em></h1>
+<p>RTL design, FPGA implementation<br class="mobile"> &amp; embedded systems</p>
+<div class="actions"><a class="primary" href="#work">Projects <span>↓</span></a><a href="Dharani-Teja-Resume.pdf">Résumé <span>↗</span></a></div>
+</div>
+<div class="wafer" aria-hidden="true">
+<canvas id="silicon"></canvas>
+<div class="callout">Si / 01</div><div class="tag">WAFER VIEW</div>
+</div>
+<div class="baseline"><span>01 &nbsp; / &nbsp; DESIGN WORKSPACE</span><span id="time">0.00 ns</span></div>
+</section>
+<section id="work" aria-label="Projects" aria-roledescription="carousel">
+<div class="row"><h2>Selected projects</h2><div class="controls"><output id="counter" aria-live="polite">01 / 05</output><button id="back" aria-label="Previous project">←</button><button id="forward" aria-label="Next project">→</button></div></div>
+<div class="rail" tabindex="0" aria-label="Use left and right arrow keys to browse projects">
+<a class="project" href="qc-ldpc.html" draggable="false" aria-current="true">
+<div class="media"><img src="decoder-layout.png" alt="Routed ASIC layout in Innovus" draggable="false"></div><div class="description"><small>01 &nbsp; / &nbsp; FPGA / ASIC</small>
+<h3>QC-LDPC decoder <span>↗</span></h3><p>A 648-bit, rate-1/2 decoder on ZedBoard with 14 pipelined check node cores.</p></div></a>
+<a class="project" href="#boards" draggable="false" aria-current="false">
+<div class="media"><img src="battery-angled.webp" alt="Battery monitor circuit board" draggable="false"></div><div class="description"><small>02 &nbsp; / &nbsp; PCB DESIGN</small>
+<h3>Analog board lab <span>↗</span></h3><p>Inspect three two-layer boards from nine angles, with schematics and Altium source files.</p></div></a>
+<a class="project" href="monkey-guard.html" draggable="false" aria-current="false">
+<div class="media"><img src="monkey-hardware.jpg" alt="Monkey Guard components" draggable="false"></div><div class="description"><small>03 &nbsp; / &nbsp; EMBEDDED VISION</small>
+<h3>Monkey Guard <span>↗</span></h3><p>A Raspberry Pi camera triggers an alert after five seconds of continuous detection.</p></div></a>
+<a class="project" href="harvard-processor.html" draggable="false" aria-current="false">
+<div class="media"><div class="trace" aria-label="Processor test results"><small>ICARUS VERILOG / FIRST 14 OF 32 INSTRUCTIONS</small><strong>Program trace &nbsp; <b>PASS</b></strong>
+<div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div></div><div class="description"><small>04 &nbsp; / &nbsp; RTL VERIFICATION</small>
+<h3>8-bit Harvard processor <span>↗</span></h3><p>Separate program and data memories, 32 registers and 17 verified opcodes.</p></div></a>
+<a class="project" href="eagle-os.html" draggable="false" aria-current="false">
+<div class="media"><img src="eagle-desktop.jpg" alt="Eagle OS desktop and Start menu" draggable="false"></div><div class="description"><small>05 &nbsp; / &nbsp; WEB DEVELOPMENT</small>
+<h3>Eagle OS <span>↗</span></h3><p>A browser desktop with virtual files, local saves and portable HTML snapshots.</p></div></a>
+
+</div></section>
+<section id="education">
+<h2>About me</h2>
+<div class="bento">
+<article class="bio"><small>IIITDM KURNOOL · CLASS OF 2028</small><h3>M. Dharani Teja</h3>
+<p>I’m studying Electronics and Communication Engineering with a minor in Robotics and Automation. I design circuits in Verilog, test them on ZedBoard and route analog boards in Altium Designer.</p></article>
+<article><small>QC-LDPC / FPGA</small><strong>142.857 <i>MHz</i></strong><p>On FPGA · 7 ns clock period</p></article>
+<article><small>QC-LDPC / PIPELINE</small><strong>14 <i>cores</i></strong><p>Pipelined check nodes</p></article>
+<article><small>HARVARD / VERIFICATION</small><strong>65,536</strong><p>Operand pairs per operation</p></article>
+<article class="stack" id="skills"><small>SKILLS &amp; TOOLS</small><div class="chips">
+<span>Verilog</span><span>Vivado</span><span>Cadence Genus</span><span>Innovus</span><span>Altium Designer</span><span>KiCad</span><span>C</span><span>Python</span><span>MATLAB</span><span>HTML / CSS / JS</span>
+</div></article></div></section>
+<section id="disciplines"><h2>Engineering focus</h2>
+<div class="panels">
+<article><svg viewBox="0 0 96 40"><path d="M1 33h14V7h21v26h21V7h21v26h17M1 20h94" /></svg><h3>RTL design</h3><p>I write Verilog and self-checking testbenches, then trace signals in GTKWave and SimVision.</p><a href="harvard-processor.html">Processor verification ↗</a></article>
+<article><svg viewBox="0 0 96 40"><path d="M21 1h54v38H21zM29 8h19v24H29zM55 8h12v9H55zM55 23h12v9H55zM8 11h13m-13 9h13M8 29h13M75 11h13m-13 9h13m-13 9h13"/></svg><h3>FPGA / ASIC</h3><p>I check timing in Vivado and follow designs through synthesis in Genus and physical layout in Innovus.</p><a href="qc-ldpc.html">Decoder implementation ↗</a></article>
+<article><svg viewBox="0 0 96 40"><path d="M2 6h26l27 27h32M2 16h22l18 18M50 6l13 13h24M3 32h20"/><circle cx="90" cy="33" r="3"/><circle cx="90" cy="19" r="3"/></svg><h3>PCB &amp; embedded</h3><p>I work with analog circuits, sensor interfaces and Raspberry Pi camera systems.</p><a href="monkey-guard.html">Embedded vision ↗</a></article>
+</div></section>
 <section id="boards">
 <div class="row"><h2>PCB design lab</h2><small>Altium Designer / 3 boards</small></div>
 <div class="chooser" role="group" aria-label="Choose a PCB"><button aria-pressed="true">Battery monitor</button><button aria-pressed="false">LM317 supply</button><button aria-pressed="false">Triangle wave</button></div>
 <div class="lab"><div class="stage"><small id="side">3D / Angled view</small><button type="button" id="boardLink" style="display:block;width:100%;min-width:0;background:none;border:0;padding:0;cursor:zoom-in" aria-label="Enlarge Battery monitor" aria-haspopup="dialog"><img id="pcb" src="battery-angled.webp" decoding="async" alt="Battery monitor front"></button><div class="layers" role="group" aria-label="Board view"><button data-layer="top">3D view</button><button data-layer="bot">Reverse</button><button data-layer="assembly">Overhead</button></div><button id="zoom" aria-label="Enlarge board" title="Enlarge board">⤢</button></div>
 <div class="panel" aria-live="polite"><small id="device">LM339N · 2 layers</small><h3><a id="name" href="https://github.com/Dharaniteja19/Altium-PCB-Designs/tree/main/Battery_Monitor" title="Open PCB project on GitHub">Battery monitor</a></h3><p id="desc">Four comparator channels and four LED indicators make battery voltage visible at a glance. Each trimmer provides an adjustment point for a switching threshold.</p><div id="specs"><div><b>136.91 × 79.88 mm</b>Profile</div><div><b>56</b>Drill locations</div><div><b>0</b>DRC violations</div></div><p id="notes">The battery holder is on the left. Follow the four comparator channels to the indicator LEDs on the opposite edge.</p><a class="ext" id="study" href="https://github.com/Dharaniteja19/Altium-PCB-Designs/tree/main/Battery_Monitor">Source files</a> &nbsp; <a class="ext" id="saveview" href="battery-angled.webp" download="battery-angled.webp">Save WebP</a><details id="files"><summary>Project files</summary><div id="paths"><code>Battery_Monitor.PrjPcb</code><code>Battery_Monitor_schematic.SchDoc</code><code>Battery_Monitor_pcb.PcbDoc</code><p>Saved design rule check · 07-10-2026</p></div></details></div></div>
 <dialog id="viewer"><form method="dialog"><button aria-label="Close preview">Close ×</button></form><span id="caption"></span><img id="large" alt=""><div class="actions"><button id="prev" aria-label="Previous PCB view">←</button><button id="expand">Fullscreen</button><button id="next" aria-label="Next PCB view">→</button></div></dialog><p id="readout">Rendered in KiCad from the original Altium PCB documents and embedded STEP models. Some components appear as footprints only. Dimensions are approximate. DRC counts come from saved Altium reports and do not verify electrical performance.</p></section>
-<section id="skills"><h2>Technical expertise</h2><div class="tools"><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18H10V6H22V32H34V11H45"/></svg><b>RTL design &amp; verification</b><span>Verilog, Icarus Verilog, GTKWave</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 10H38V38H10ZM18 18H30V30H18ZM18 3V10M30 3V10M18 38V45M30 38V45M3 18H10M3 30H10M38 18H45M38 30H45"/></svg><b>FPGA &amp; ASIC implementation</b><span>Vivado, Cadence Genus, Innovus, OpenLane, SKY130</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4H44V44H4ZM12 36V25L23 14H36M21 36V30L30 21H36M29 36H36V29"/></svg><b>Embedded systems &amp; PCB design</b><span>Raspberry Pi, ESP32, KiCad, Altium Designer</span></div><div><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 14L5 24l11 10M32 14l11 10-11 10M28 6l-8 36"/></svg><b>Programming &amp; frontend development</b><span>C, Python, MATLAB, HTML, CSS, JavaScript</span></div></div></section><section id="education" class="education"><div><small>IIITDM Kurnool · Class of 2028</small><h2>Education</h2></div><div><p>I’m pursuing a B.Tech in Electronics and Communication Engineering at IIITDM Kurnool, with a minor in Robotics and Automation.</p><p>I’m interested in how pipelining changes timing, area and latency between simulation and a physical circuit.</p></div></section><section id="contact"><small>Contact / Engineering opportunities</small><h2>Get in touch<i>.</i></h2>
-<a class="email" href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a>
-<div class="actions"><a class="ext" href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn</a><a class="ext" href="https://github.com/Dharaniteja19?tab=repositories">All repositories</a><a class="ext" href="Dharani-Teja-Resume.pdf?v=7" download="Dharani-Teja-Resume.pdf">Download résumé</a></div></section></main>
-<footer><strong>M. Dharani Teja</strong><a class="ext" href="https://github.com/Dharaniteja19">GitHub / Dharaniteja19</a><a href="#top">Back to top ↑</a></footer></div>
+</main>
+<footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
+<a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
+<div class="signature">DHARANI TEJA</div></footer>
 <script>
 const el=id=>document.getElementById(id);
-let traces='',pins='';
-for(let side=0;side<4;side++){
- for(let i=-8;i<=8;i++){
- const y=i*15,bend=168+Math.abs(i)*6,dy=i*8,end=255+((i+8)*13%75),d='M130 '+y+' H'+bend+' l'+Math.abs(dy)+' '+dy+' H'+Math.max(end,bend+Math.abs(dy)+5);
- traces+='<g transform="rotate('+side*90+')"><path d="'+d+'" stroke="#53554a" stroke-width="1.5" fill="none"/><circle cx="'+Math.max(end,bend+Math.abs(dy)+5)+'" cy="'+(y+dy)+'" r="3" fill="#D4FF00"/>'+(i%3===0?'<path class="signal" fill="none" style="animation-delay:'+(-Math.abs(i+side)*.43)+'s" d="'+d+'"/>':'')+'</g>';
- pins+='<rect transform="rotate('+side*90+')" x="124" y="'+(y-4)+'" width="26" height="8" rx="1" fill="#bcbdb2" stroke="#3e4037"/>';
- }}
-el('traces').innerHTML=traces;el('pins').innerHTML=pins;
-
-const motion=el('motion');
-function pause(off){document.body.classList.toggle('paused',off);motion.textContent=off?'▷ Play':'Ⅱ Pause';motion.setAttribute('aria-label',(off?'Play':'Pause')+' animations')}
-pause(matchMedia('(prefers-reduced-motion: reduce)').matches);
-motion.onclick=()=>pause(!document.body.classList.contains('paused'));
-
 const boards=[
   {
     "slug": "battery",
@@ -157,79 +152,6 @@ tabs.forEach((t,i)=>t.onclick=()=>{index=i;layer='top';draw('switch')});
 layerButtons.forEach(btn=>btn.onclick=()=>{layer=btn.dataset.layer;draw('flip')});
 el('boardLink').onclick=el('zoom').onclick=()=>{if(!img.src) return;el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});el('large').alt=img.alt;el('caption').textContent=img.alt;el('viewer').showModal()};
 draw();
-const hero=document.querySelector('.hero figure'),art=hero.querySelector('svg');
-hero.onpointermove=e=>{if(noMotion()||e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();art.style.transform='rotateX('+(0.5-(e.clientY-r.top)/r.height)*14+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*16+'deg)'};
-hero.tabIndex=0;
-hero.setAttribute('aria-label','Chip illustration. Use arrow keys to tilt, Home to reset.');
-hero.onkeydown=e=>{
- if(e.target!==hero||noMotion())return;
- const pose={ArrowLeft:'rotateY(-18deg)',ArrowRight:'rotateY(18deg)',ArrowUp:'rotateX(18deg)',ArrowDown:'rotateX(-18deg)',Home:''};
- if(e.key in pose){e.preventDefault();art.style.transform=pose[e.key]}
-};
-hero.onblur=()=>art.style.transform='';
-hero.onpointerleave=()=>art.style.transform='';
-motion.addEventListener('click',()=>{art.style.transform='';if(noMotion())img.getAnimations().forEach(a=>a.cancel())});
-const belt=document.querySelector('.belt');
-const copy=belt.firstElementChild.cloneNode(true);
-copy.setAttribute('aria-hidden','true');
-belt.append(copy);
-
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const fine=matchMedia('(hover:hover) and (pointer:fine)');
-const glow=el('glow'),cursor=el('caseCursor');
-const covers=[...document.querySelectorAll('.cover')];
-let pending=0,point=null;
-function frame(){
- pending=0;
- const still=noMotion();
- const progress=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
- const offsets=still?[]:covers.map(node=>{
-  const r=node.getBoundingClientRect();
-  return Math.max(-1,Math.min(1,(innerHeight-r.top*2-r.height)/(innerHeight+r.height)))*r.width*.026;
- });
- el('progress').style.transform='scaleX('+progress+')';
- offsets.forEach((v,i)=>covers[i].style.setProperty('--offset',v+'px'));
- const active=point&&fine.matches&&!still;
- const over=active&&document.elementFromPoint(point.x,point.y)?.closest('.cover a');
- document.body.classList.toggle('tracking',!!over);
- glow.style.opacity=active?'1':'0';
- cursor.style.opacity=over?'1':'0';
- if(active){
-  glow.style.transform='translate3d('+(point.x-270)+'px,'+(point.y-270)+'px,0)';
-  cursor.style.transform='translate3d('+Math.min(innerWidth-128,point.x+10)+'px,'+Math.min(innerHeight-55,point.y+10)+'px,0)';
- }
-}
-function schedule(){if(!pending)pending=requestAnimationFrame(frame)}
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!noMotion()){point={x:e.clientX,y:e.clientY};schedule()}},{passive:true});
-function clearPointer(){point=null;schedule()}
-document.documentElement.addEventListener('pointerleave',clearPointer);
-addEventListener('blur',clearPointer);
-for(const type of ['scroll','resize','load','toggle'])addEventListener(type,schedule,{passive:true,capture:true});
-function syncPreference(){
- pause(reduce.matches);
- motion.hidden=reduce.matches;
- art.style.transform='';
- if(reduce.matches)img.getAnimations().forEach(a=>a.cancel());
- clearPointer();
-}
-reduce.addEventListener('change',syncPreference);
-motion.addEventListener('click',clearPointer);
-syncPreference();
-if('IntersectionObserver' in window&&!reduce.matches){
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-   entry.target.classList.remove('waiting');
-   observer.unobserve(entry.target);
-  }
- });
- document.querySelectorAll('.row,.cover,.projects .panel,.lab,.education').forEach(node=>{
-  if(node.getBoundingClientRect().top>=innerHeight){
-   node.classList.add('reveal','waiting');
-   observer.observe(node);
-  }
- });
-}
-
 const viewer=el('viewer');
 function cycle(step){
  const next=(index*3+layerButtons.findIndex(btn=>btn.dataset.layer===layer)+step+9)%9;
@@ -256,7 +178,8 @@ el('large').addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscr
 const theme=el('theme');
 function setTheme(light){
  document.body.classList.toggle('light',light);
- theme.setAttribute('aria-pressed',String(light));theme.textContent=light?'Dark mode':'Light mode';theme.setAttribute('aria-label','Light mode');
+ theme.setAttribute('aria-pressed',String(light));
+ theme.setAttribute('aria-label',light?'Dark mode':'Light mode');
 }
 try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
 theme.onclick=()=>{
@@ -264,4 +187,4 @@ theme.onclick=()=>{
  setTheme(light);
  try{localStorage.setItem('mdt-theme',light?'light':'dark')}catch{}
 };
-</script></body></html>
+</script><script src="workspace.js"></script></body></html>
