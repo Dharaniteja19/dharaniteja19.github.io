@@ -1,0 +1,167 @@
+// The ruler maps the page to one 7 ns FPGA clock period.
+const ruler = el('ticks'), needle = el('needle');
+function progress(){
+  const ratio = Math.max(0,Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+  needle.style.left = ratio*(innerWidth-2)+'px';
+  el('time').textContent = (ratio*7).toFixed(2)+' ns';
+}
+function ticks(){
+  const count = innerWidth < 700 ? 4 : 8;
+  ruler.replaceChildren(...Array.from({length:count},(_,i)=>{
+    const tick = document.createElement('span');
+    tick.textContent = (7*i/(count-1)).toFixed(count===4?1:0)+' ns';
+    return tick;
+  }));
+  progress();
+}
+ticks();
+addEventListener('scroll',progress,{passive:true});
+addEventListener('resize',ticks);
+
+// A square die grid clipped to a wafer, projected into the canvas.
+const canvas=el('silicon'), ctx=canvas.getContext('2d');
+let seed=71;
+function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const particles=[], radius=264;
+const project=(x,y)=>[320+.87*x-.49*y,319+.405*x+.72*y];
+for(let y=-radius;y<=radius;y+=2.25){
+  for(let x=-radius;x<=radius;x+=2.25){
+    const r=Math.hypot(x,y);
+    if(r>radius || Math.hypot(x,y-radius)<10)continue;
+    const u=(x+540)%45,v=(y+540)%45;
+    const band=Math.sin(.015*x+.006*y)+Math.cos(.021*y-.009*x);
+    const edge=r>260;
+    if(!edge && (u<2.2 || v<2.2))continue;
+    const border=u<4.4||v<4.4||u>42||v>42;
+    const block=(u<23&&v<29)||(u>27&&v>12&&v<37);
+    const bus=(v>32&&u<24)||(u>27&&v<10);
+    const stripe=bus ? (Math.floor(v/2.25)%2)*.45 : 0;
+    const power=(edge?1:border?.68:block?.56:bus?.23+stripe:.14)+.14*band+.38*random()-.18;
+    const [a,b]=project(x,y);
+    const tint=Math.sin(.011*x+.016*y)+.65*Math.cos(.025*x-.013*y);
+    const value=Math.max(.12,Math.min(1,power));
+    particles.push({a,b,x:a,y:b,vx:0,vy:0,size:edge?2:1.15+random()*.85,
+      color:(tint>.3?0:tint>-.1?1:2)*10+Math.floor(value*9)});
+  }
+}
+const groups=Array.from({length:30},()=>[]);
+particles.forEach(p=>groups[p.color].push(p));
+let pointer=null,request=0;
+function paint(){
+  request=0;
+  const light=document.body.classList.contains('light');
+  const scale=canvas.width/640;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.clearRect(0,0,640,640);
+  ctx.strokeStyle=light?'#50602f66':'#8e976758';
+  ctx.lineWidth=.85;
+  function line(x,y,X,Y){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();
+  }
+  for(let x of [62,578])for(let y of [62,578]){
+    line(x-7,y,x+7,y);line(x,y-7,x,y+7);
+  }
+  ctx.save();
+  ctx.transform(.87,.405,-.49,.72,320,319);
+  for(let r of [270,287]){
+    ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.stroke();
+    ctx.setLineDash([2,5]);
+  }
+  ctx.setLineDash([]);
+  for(let i=0;i<120;i++){
+    ctx.rotate(Math.PI/60);line(273,0,i%5?277:284,0);
+  }
+  ctx.restore();
+  const palette=light?['74,104,0','50,72,43','18,28,43']:['205,255,0','227,255,132','223,231,237'];
+  let moving=false;
+  groups.forEach((group,i)=>{
+    ctx.fillStyle='rgba('+palette[Math.floor(i/10)]+','+(.10+(i%10)*.10)+')';
+    for(const p of group){
+      if(pointer){
+        const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);
+        if(d<78){
+          const kick=(1-d/78)*7/(d+.1);
+          p.vx+=dx*kick;p.vy+=dy*kick;
+        }
+      }
+      p.vx=(p.vx+(p.a-p.x)*.065)*.83;
+      p.vy=(p.vy+(p.b-p.y)*.065)*.83;
+      p.x+=p.vx;p.y+=p.vy;
+      if(Math.abs(p.vx)+Math.abs(p.vy)>.035)moving=true;
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+    }
+  });
+  // Probe a single die using the same transform as the wafer grid.
+  ctx.save();
+  ctx.transform(.87,.405,-.49,.72,320,319);
+  ctx.strokeStyle=light?'#345300':'#D4FF00';
+  ctx.lineWidth=2;
+  ctx.strokeRect(-45,-45,45,45);
+  ctx.fillStyle=ctx.strokeStyle;
+  for(const a of [-45,0])for(const b of [-45,0])ctx.fillRect(a-3,b-3,6,6);
+  ctx.restore();
+  if(moving&&!noMotion())schedulePaint();
+}
+function schedulePaint(){if(!request)request=requestAnimationFrame(paint)}
+new ResizeObserver(()=>{
+  canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));
+  schedulePaint();
+}).observe(canvas);
+theme.addEventListener('click',schedulePaint);
+canvas.addEventListener('pointermove',e=>{
+  if(noMotion()||e.pointerType==='touch')return;
+  const rect=canvas.getBoundingClientRect();
+  pointer={x:(e.clientX-rect.left)*640/rect.width,y:(e.clientY-rect.top)*640/rect.height};
+  schedulePaint();
+});
+canvas.addEventListener('pointerleave',()=>{pointer=null;schedulePaint()});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
+  pointer=null;
+  for(const p of particles){p.x=p.a;p.y=p.b;p.vx=p.vy=0}
+  schedulePaint();
+});
+
+// Selection and scroll position are independent when multiple cards fit.
+const rail=document.querySelector('.rail'),cards=[...rail.children];
+let current=0,drag=null,suppress=false;
+function selectCard(n){
+  current=(n+cards.length)%cards.length;
+  cards.forEach((card,i)=>card.setAttribute('aria-current',String(i===current)));
+  el('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  const target=cards[current].getBoundingClientRect(),box=rail.getBoundingClientRect();
+  const left=rail.scrollLeft+target.left-box.left-9;
+  rail.scrollTo({left,behavior:noMotion()?'instant':'smooth'});
+}
+el('back').onclick=()=>selectCard(current-1);
+el('forward').onclick=()=>selectCard(current+1);
+el('work').addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    selectCard(current+(e.key==='ArrowRight'?1:-1));
+    if(rail.contains(e.target))cards[current].focus({preventScroll:true});
+  }
+});
+cards.forEach((card,i)=>card.addEventListener('focus',()=>{if(!drag&&i!==current)selectCard(i)}));
+rail.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  suppress=false;drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft};
+});
+rail.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const delta=e.clientX-drag.x;
+  if(Math.abs(delta)>7&&!suppress){
+    suppress=true;rail.setPointerCapture(e.pointerId);rail.classList.add('dragging');
+  }
+  if(suppress)rail.scrollLeft=drag.left-delta;
+});
+function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const delta=drag.x-e.clientX;
+  rail.classList.remove('dragging');drag=null;
+  if(suppress)selectCard(current+(e.type==='pointercancel'||Math.abs(delta)<32?0:Math.sign(delta)));
+}
+rail.addEventListener('pointerup',release);
+rail.addEventListener('pointercancel',release);
+rail.addEventListener('pointerleave',e=>{if(!suppress)release(e)});
+rail.addEventListener('click',e=>{if(suppress&&e.detail)e.preventDefault();suppress=false},true);
+addEventListener('resize',()=>selectCard(current));
