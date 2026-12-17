@@ -43,6 +43,16 @@ jobs:
                 const color=theme==='light'?'rgb(68, 96, 0)':'rgb(212, 255, 0)';
                 assert.equal(await page.locator('.mark path').evaluate(n=>getComputedStyle(n).stroke),color);
                 assert.equal(await page.locator('#traces circle').first().evaluate(n=>getComputedStyle(n).fill),color);
+                assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' '),'RTL TO SILICON.');
+                assert(await page.locator('#silicon').isVisible());
+                const active = page.locator('.project[aria-current=true]');
+                await page.locator('#forward').click();
+                assert.equal(await active.getAttribute('href'),'#boards');
+                await page.keyboard.press('ArrowLeft');
+                assert.equal(await active.getAttribute('href'),'qc-ldpc.html');
+                await page.locator('#back').click();
+                assert.equal(await active.getAttribute('href'),'eagle-os.html');
+                await page.locator('#forward').click();
                 await page.locator('#theme').click();
                 await page.locator('#theme').click();
                 const seen=new Set();
@@ -71,6 +81,7 @@ jobs:
             }
             const plain=await browser.newPage({javaScriptEnabled:false});
             await plain.goto(root);
+            assert(await plain.locator('h1').isVisible());
             assert(await plain.locator('#pcb').evaluate(i=>i.naturalWidth>0));
             assert.equal(await plain.locator('#name').innerText(),'Battery monitor');
             await browser.close();
