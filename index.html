@@ -14,7 +14,7 @@
 <main>
 <section class="hero">
 <div class="copy">
-<div class="byline"><svg id="traces" width="36" height="16" aria-hidden="true"><path d="M0 13h8V3h10v10h9V8h6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="8" r="3"/></svg>M. Dharani Teja</div>
+<div class="byline"><svg id="traces" width="36" height="16" aria-hidden="true"><path d="M0 13h8V3h10v10h9V8h6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="8" r="3"/></svg>M. Dharani Teja</div><div class="degree">ECE · IIITDM Kurnool · Class of 2028</div>
 <h1>RTL TO<br><em>SILICON.</em></h1>
 <p>RTL design, FPGA implementation<br class="mobile"> &amp; embedded systems</p>
 <div class="actions"><a class="primary" href="#work">Projects <span>↓</span></a><a href="Dharani-Teja-Resume.pdf">Résumé <span>↗</span></a></div>
@@ -175,16 +175,4 @@ expand.onclick=async()=>{
  }catch{expand.hidden=true}
 };
 el('large').addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
-const theme=el('theme');
-function setTheme(light){
- document.body.classList.toggle('light',light);
- theme.setAttribute('aria-pressed',String(light));
- theme.setAttribute('aria-label',light?'Dark mode':'Light mode');
-}
-try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
-theme.onclick=()=>{
- const light=!document.body.classList.contains('light');
- setTheme(light);
- try{localStorage.setItem('mdt-theme',light?'light':'dark')}catch{}
-};
 </script><script src="workspace.js"></script></body></html>

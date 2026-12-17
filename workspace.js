@@ -1,9 +1,22 @@
+const theme=el('theme');
+function setTheme(light){
+ document.body.classList.toggle('light',light);
+ theme.setAttribute('aria-pressed',String(light));
+ theme.setAttribute('aria-label',light?'Dark mode':'Light mode');
+}
+try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
+theme.onclick=()=>{
+ const light=!document.body.classList.contains('light');
+ setTheme(light);
+ try{localStorage.setItem('mdt-theme',light?'light':'dark')}catch{}
+};
+
 // The ruler maps the page to one 7 ns FPGA clock period.
 const ruler = el('ticks'), needle = el('needle');
 function progress(){
   const ratio = Math.max(0,Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight)));
   needle.style.left = ratio*(innerWidth-2)+'px';
-  el('time').textContent = (ratio*7).toFixed(2)+' ns';
+  if(el('time')) el('time').textContent = (ratio*7).toFixed(2)+' ns';
 }
 function ticks(){
   const count = innerWidth < 700 ? 4 : 8;
@@ -18,6 +31,7 @@ ticks();
 addEventListener('scroll',progress,{passive:true});
 addEventListener('resize',ticks);
 
+if (el('silicon')) {
 // A square die grid clipped to a wafer, projected into the canvas.
 const canvas=el('silicon'), ctx=canvas.getContext('2d');
 let seed=71;
@@ -165,3 +179,5 @@ rail.addEventListener('pointercancel',release);
 rail.addEventListener('pointerleave',e=>{if(!suppress)release(e)});
 rail.addEventListener('click',e=>{if(suppress&&e.detail)e.preventDefault();suppress=false},true);
 addEventListener('resize',()=>selectCard(current));
+
+}
