@@ -55,7 +55,7 @@ h3{font-size:clamp(24px,2.25vw,38px);line-height:1.15;letter-spacing:-.04em}
 .controls button{font-size:25px}
 output{color:var(--sub);margin-right:12px}
 .rail{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:9px;margin:28px -9px 0;scroll-padding:9px;touch-action:pan-y pinch-zoom;user-select:none}
-.rail.dragging{scroll-snap-type:none;cursor:grabbing}
+.rail:focus-visible{outline:none}.rail:focus-visible .project[aria-current=true] h3{text-decoration:underline;text-underline-offset:4px}.rail.dragging{scroll-snap-type:none;cursor:grabbing}
 .project,.bento article,.panels article,.lab,dialog{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .project{display:block;flex:0 0 calc((100% - 60px)/3.25);scroll-snap-align:start;position:relative;color:var(--text);border-radius:4px}
 .project[aria-current=true]{outline:1px solid var(--acid);outline-offset:4px}
