@@ -63,7 +63,7 @@ output{color:var(--sub);margin-right:12px}
 
 .media{height:clamp(210px,18vw,330px);overflow:hidden;background:#080b0e;display:grid;place-items:center;pointer-events:none}
 .media img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;transition:transform .4s}
-.project[aria-current=true]{outline:1px solid var(--acid);outline-offset:4px}.project[aria-current=true]:before{content:"";position:absolute;inset:-9px;pointer-events:none;z-index:2;--pin:linear-gradient(var(--acid) 0 0);background:var(--pin) top left,var(--pin) top right,var(--pin) bottom left,var(--pin) bottom right;background-size:8px 8px;background-repeat:no-repeat}.project{align-self:flex-start}.project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project:nth-child(2) img{object-fit:contain;padding:8px}
+.project{align-self:flex-start}.project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project:nth-child(2) img{object-fit:contain;padding:8px}
 .project:hover img{transform:scale(1.035)}
 .description,.bento article,.panels article,.panel{padding:clamp(20px,2vw,34px)}
 .description h3,.bio h3,.panels h3{margin:13px 0}
