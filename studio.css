@@ -57,14 +57,14 @@ output{color:var(--sub);margin-right:12px}
 .rail{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:9px;margin:28px -9px 0;scroll-padding:9px;touch-action:pan-y pinch-zoom;user-select:none}
 .rail:focus-visible,.project:focus-visible{outline:none}.rail:focus-visible .project[aria-current=true] h3,.project:focus-visible h3{text-decoration:underline;text-underline-offset:4px}.rail.dragging{scroll-snap-type:none;cursor:grabbing}
 .project,.bento article,.panels article,.lab,dialog{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.project{display:block;flex:0 0 calc((100% - 60px)/3.25);scroll-snap-align:start;position:relative;color:var(--text);border-radius:4px}
+.project{border:0;display:block;flex:0 0 calc((100% - 60px)/3.25);scroll-snap-align:start;position:relative;color:var(--text);border-radius:4px}
 
 
 
 .media{height:clamp(210px,18vw,330px);overflow:hidden;background:#080b0e;display:grid;place-items:center;pointer-events:none}
 .media img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;transition:transform .4s}
-.rail:not(:has(.preview)) .project[aria-current=true],.rail .project.preview{outline:1px solid var(--acid);outline-offset:4px}
-.rail:not(:has(.preview)) .project[aria-current=true]::before,.rail .project.preview::before{content:"";position:absolute;inset:-9px;pointer-events:none;z-index:2;--pin:linear-gradient(var(--acid) 0 0);background:var(--pin) top left,var(--pin) top right,var(--pin) bottom left,var(--pin) bottom right;background-size:8px 8px;background-repeat:no-repeat}
+
+
 .light :is(.callout,.description small){color:#344b00}
 .light :is(.tag,.section-id){color:#383e45}
 .project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project:nth-child(2) img{object-fit:contain;padding:8px}
