@@ -138,6 +138,15 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
 // Selection and scroll position are independent when multiple cards fit.
 const rail=document.querySelector('.rail'),cards=[...rail.children];
 let current=0,drag=null,suppress=false;
+function previewCard(card){
+  const previous=rail.querySelector('.preview');
+  if(previous===card)return;
+  previous?.classList.remove('preview');
+  card?.classList.add('preview');
+}
+rail.addEventListener('pointerleave',()=>previewCard(null));
+rail.addEventListener('focusin',()=>previewCard(null));
+rail.addEventListener('keydown',()=>previewCard(null));
 function selectCard(n){
   current=(n+cards.length)%cards.length;
   cards.forEach((card,i)=>card.setAttribute('aria-current',String(i===current)));
@@ -157,10 +166,12 @@ el('work').addEventListener('keydown',e=>{
 });
 cards.forEach((card,i)=>card.addEventListener('focus',()=>{if(!drag&&i!==current)selectCard(i)}));
 rail.addEventListener('pointerdown',e=>{
+  previewCard(null);
   if(e.button!==0||!e.isPrimary)return;
   suppress=false;drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft};
 });
 rail.addEventListener('pointermove',e=>{
+  if(!drag && e.pointerType==='mouse')previewCard(e.target.closest('.project'));
   if(!drag||drag.id!==e.pointerId)return;
   const delta=e.clientX-drag.x;
   if(Math.abs(delta)>7&&!suppress){
