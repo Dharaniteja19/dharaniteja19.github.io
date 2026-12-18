@@ -38,31 +38,73 @@ let seed=71;
 function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
 const particles=[], radius=264;
 const project=(x,y)=>[320+.87*x-.49*y,319+.405*x+.72*y];
-for(let y=-radius;y<=radius;y+=2.25){
-  for(let x=-radius;x<=radius;x+=2.25){
-    const r=Math.hypot(x,y);
-    if(r>radius || Math.hypot(x,y-radius)<10)continue;
-    const u=(x+540)%45,v=(y+540)%45;
-    const band=Math.sin(.015*x+.006*y)+Math.cos(.021*y-.009*x);
-    const edge=r>260;
-    if(!edge && (u<2.2 || v<2.2))continue;
-    const border=u<4.4||v<4.4||u>42||v>42;
-    const block=(u<23&&v<29)||(u>27&&v>12&&v<37);
-    const bus=(v>32&&u<24)||(u>27&&v<10);
-    const stripe=bus ? (Math.floor(v/2.25)%2)*.45 : 0;
-    const power=(edge?1:border?.68:block?.56:bus?.23+stripe:.14)+.14*band+.38*random()-.18;
-    const [a,b]=project(x,y);
-    const tint=Math.sin(.011*x+.016*y)+.65*Math.cos(.025*x-.013*y);
-    const value=Math.max(.12,Math.min(1,power));
-    particles.push({a,b,x:a,y:b,vx:0,vy:0,size:edge?2:1.15+random()*.85,
-      color:(tint>.3?0:tint>-.1?1:2)*10+Math.floor(value*9)});
-  }
-}
+const compact=matchMedia('(width < 600px)');
 const groups=Array.from({length:30},()=>[]);
-particles.forEach(p=>groups[p.color].push(p));
-let pointer=null,request=0;
+function buildGrid(){
+  const step=compact.matches?3:2.25;
+  seed=71;
+  particles.length=0;
+  groups.forEach(group=>group.length=0);
+  for(let y=-radius;y<=radius;y+=step){
+    for(let x=-radius;x<=radius;x+=step){
+      const r=Math.hypot(x,y);
+      if(r>radius || Math.hypot(x,y-radius)<10)continue;
+      const u=(x+540)%45,v=(y+540)%45;
+      const band=Math.sin(.015*x+.006*y)+Math.cos(.021*y-.009*x);
+      const edge=r>260;
+      if(!edge && (u<2.2 || v<2.2))continue;
+      const border=u<4.4||v<4.4||u>42||v>42;
+      const block=(u<23&&v<29)||(u>27&&v>12&&v<37);
+      const bus=(v>32&&u<24)||(u>27&&v<10);
+      const stripe=bus ? (Math.floor(v/2.25)%2)*.45 : 0;
+      const power=(edge?1:border?.68:block?.56:bus?.23+stripe:.14)+.14*band+.38*random()-.18;
+      const [a,b]=project(x,y);
+      const tint=Math.sin(.011*x+.016*y)+.65*Math.cos(.025*x-.013*y);
+      const value=Math.max(.12,Math.min(1,power));
+      particles.push({a,b,x:a,y:b,vx:0,vy:0,size:(edge?2:1.15+random()*.85)*step/2.25,
+        color:(tint>.3?0:tint>-.1?1:2)*10+Math.floor(value*9)});
+    }
+  }
+  particles.forEach(p=>groups[p.color].push(p));
+}
+buildGrid();
+let pointer=null,request=0,visible=false,dirty=true;
+function drawProbe(light){
+  // Invert the wafer projection to locate the 45-unit cell under the pointer.
+  let col=-1,row=-1;
+  if(pointer){
+    const dx=pointer.x-320,dy=pointer.y-319,det=.87*.72+.49*.405;
+    const x=(.72*dx+.49*dy)/det,y=(.87*dy-.405*dx)/det;
+    if(Math.hypot(x,y)<=radius){
+      col=Math.floor(x/45);
+      row=Math.floor(y/45);
+    }
+  }
+  const x=45*col,y=45*row;
+  ctx.save();
+  ctx.transform(.87,.405,-.49,.72,320,319);
+  ctx.strokeStyle=light?'#345300':'#D4FF00';
+  ctx.lineWidth=2;
+  ctx.strokeRect(x,y,45,45);
+  ctx.fillStyle=ctx.strokeStyle;
+  for(const a of [x,x+45])for(const b of [y,y+45])ctx.fillRect(a-3,b-3,6,6);
+  ctx.restore();
+
+  const [cx,cy]=project(x+22.5,y+22.5);
+  const unit=640/canvas.clientWidth;
+  const index=n=>String(n+7).padStart(2,'0');
+  const text='DIE '+index(col)+','+index(row);
+  ctx.font=12*unit+'px Consolas, monospace';
+  const width=ctx.measureText(text).width+12*unit;
+  const left=cx+38+width<636?cx+38:cx-38-width;
+  ctx.fillStyle=light?'#f5f6ef':'#07080a';
+  ctx.fillRect(left,cy-10*unit,width,20*unit);
+  ctx.fillStyle=light?'#344b00':'#d4ff00';
+  ctx.fillText(text,left+6*unit,cy+4*unit);
+}
 function paint(){
   request=0;
+  dirty=false;
   const light=document.body.classList.contains('light');
   const scale=canvas.width/640;
   ctx.setTransform(scale,0,0,scale,0,0);
@@ -105,30 +147,47 @@ function paint(){
       ctx.fillRect(p.x,p.y,p.size,p.size);
     }
   });
-  // Probe a single die using the same transform as the wafer grid.
-  ctx.save();
-  ctx.transform(.87,.405,-.49,.72,320,319);
-  ctx.strokeStyle=light?'#345300':'#D4FF00';
-  ctx.lineWidth=2;
-  ctx.strokeRect(-45,-45,45,45);
-  ctx.fillStyle=ctx.strokeStyle;
-  for(const a of [-45,0])for(const b of [-45,0])ctx.fillRect(a-3,b-3,6,6);
-  ctx.restore();
+  drawProbe(light);
   if(moving&&!noMotion())schedulePaint();
 }
-function schedulePaint(){if(!request)request=requestAnimationFrame(paint)}
-new ResizeObserver(()=>{
-  canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));
+function schedulePaint(){
+  dirty=true;
+  if(visible&&!document.hidden&&!request&&canvas.width)request=requestAnimationFrame(paint);
+}
+function syncVisibility(){
+  if(!visible||document.hidden){
+    cancelAnimationFrame(request);
+    request=0;
+    if(pointer){pointer=null;dirty=true}
+  }else if(dirty)schedulePaint();
+}
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  syncVisibility();
+}).observe(canvas.closest('.hero'));
+document.addEventListener('visibilitychange',syncVisibility);
+function resizeWafer(){
+  const size=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));
+  if(canvas.width===size&&canvas.height===size)return;
+  canvas.width=canvas.height=size;
   schedulePaint();
-}).observe(canvas);
+}
+resizeWafer();
+new ResizeObserver(resizeWafer).observe(canvas);
+addEventListener('resize',resizeWafer);
+compact.addEventListener('change',()=>{buildGrid();schedulePaint()});
 theme.addEventListener('click',schedulePaint);
+function clearProbe(){
+  if(pointer){pointer=null;schedulePaint()}
+}
 canvas.addEventListener('pointermove',e=>{
-  if(noMotion()||e.pointerType==='touch')return;
+  if(noMotion()||e.pointerType==='touch')return clearProbe();
   const rect=canvas.getBoundingClientRect();
   pointer={x:(e.clientX-rect.left)*640/rect.width,y:(e.clientY-rect.top)*640/rect.height};
   schedulePaint();
 });
-canvas.addEventListener('pointerleave',()=>{pointer=null;schedulePaint()});
+canvas.addEventListener('pointerleave',clearProbe);
+canvas.addEventListener('pointercancel',clearProbe);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
   pointer=null;
   for(const p of particles){p.x=p.a;p.y=p.b;p.vx=p.vy=0}
