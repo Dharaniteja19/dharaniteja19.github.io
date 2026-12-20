@@ -2,7 +2,6 @@ const theme=el('theme');
 function setTheme(light){
  document.body.classList.toggle('light',light);
  theme.setAttribute('aria-pressed',String(light));
- theme.setAttribute('aria-label',light?'Dark mode':'Light mode');
 }
 try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
 theme.onclick=()=>{
@@ -94,7 +93,7 @@ function drawProbe(light){
   const unit=640/canvas.clientWidth;
   const index=n=>String(n+7).padStart(2,'0');
   const text='DIE '+index(col)+','+index(row);
-  ctx.font=12*unit+'px Consolas, monospace';
+  ctx.font=14*unit+'px Consolas, monospace';
   const width=ctx.measureText(text).width+12*unit;
   const left=cx+38+width<636?cx+38:cx-38-width;
   ctx.fillStyle=light?'#f5f6ef':'#07080a';
@@ -196,8 +195,32 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
 
 // Selection and scroll position are independent when multiple cards fit.
 const rail=document.querySelector('.rail'),cards=[...rail.children];
-let current=0,drag=null,suppress=false;
+let current=0,drag=null,suppress=false,grid=false;
+const toggle=el('viewAll');
+function setGrid(showAll){
+  grid=showAll;
+  rail.classList.toggle('grid',grid);
+  suppress=false;
+  toggle.textContent=grid?'Show carousel':'View all';
+  toggle.setAttribute('aria-label',grid?'Show carousel':'View all projects');
+  rail.setAttribute('aria-label',grid?'All projects':'Projects. Use left and right arrows to browse.');
+  for(const id of ['counter','back','forward'])el(id).hidden=grid;
+  if(grid){
+    rail.removeAttribute('tabindex');
+    el('work').removeAttribute('aria-roledescription');
+    cards.forEach(card=>card.removeAttribute('aria-current'));
+  }else{
+    rail.tabIndex=0;
+    el('work').setAttribute('aria-roledescription','carousel');
+    selectCard(current);
+  }
+  progress();
+}
+toggle.onclick=()=>setGrid(!grid);
+setGrid(false);
+toggle.parentElement.hidden=false;
 function selectCard(n){
+  if(grid)return;
   current=(n+cards.length)%cards.length;
   cards.forEach((card,i)=>card.setAttribute('aria-current',String(i===current)));
   el('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
@@ -208,15 +231,16 @@ function selectCard(n){
 el('back').onclick=()=>selectCard(current-1);
 el('forward').onclick=()=>selectCard(current+1);
 el('work').addEventListener('keydown',e=>{
+  if(grid||e.target===toggle||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
     e.preventDefault();
     selectCard(current+(e.key==='ArrowRight'?1:-1));
     if(rail.contains(e.target))cards[current].focus({preventScroll:true});
   }
 });
-cards.forEach((card,i)=>card.addEventListener('focus',()=>{if(!drag&&i!==current)selectCard(i)}));
+cards.forEach((card,i)=>card.addEventListener('focus',()=>{if(!grid&&!drag&&i!==current)selectCard(i)}));
 rail.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary)return;
+  if(grid||e.button!==0||!e.isPrimary)return;
   suppress=false;drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft};
 });
 rail.addEventListener('pointermove',e=>{

@@ -53,6 +53,17 @@ jobs:
                 await page.locator('#back').click();
                 assert.equal(await active.getAttribute('href'),'eagle-os.html');
                 await page.locator('#forward').click();
+                const view = page.locator('#viewAll');
+                await view.focus();
+                await page.keyboard.press('Enter');
+                assert.equal(await page.locator('.grid .project').count(),5);
+                assert.equal(await page.locator('#forward').isVisible(),false);
+                await checkWidth();
+                await page.keyboard.press('Space');
+                assert(await page.locator('#forward').isVisible());
+                assert.equal(await active.getAttribute('href'),'qc-ldpc.html');
+                await page.locator('.hero a[href="#contact"]').click();
+                assert.equal(new URL(page.url()).hash,'#contact');
                 await page.locator('#theme').click();
                 await page.locator('#theme').click();
                 const seen=new Set();
@@ -67,6 +78,10 @@ jobs:
                   }
                 }
                 assert.equal(seen.size,9);
+                await page.locator('#boardLink').focus();
+                await page.keyboard.press('Enter');
+                assert(await page.locator('#viewer').isVisible());
+                await page.keyboard.press('Escape');
                 await page.locator('#zoom').click();
                 await page.locator('#next').click();
                 await page.locator('#large').evaluate(im=>im.decode());
@@ -82,6 +97,7 @@ jobs:
             const plain=await browser.newPage({javaScriptEnabled:false});
             await plain.goto(root);
             assert(await plain.locator('h1').isVisible());
+            assert.equal(await plain.locator('.grid .project').count(),5);
             assert(await plain.locator('#pcb').evaluate(i=>i.naturalWidth>0));
             assert.equal(await plain.locator('#name').innerText(),'Battery monitor');
             await browser.close();

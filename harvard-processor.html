@@ -4,34 +4,70 @@
 <title>8-bit Harvard processor | M. Dharani Teja</title>
 <meta name="description" content="Testing an 8-bit Harvard processor with Verilog, Icarus Verilog and GitHub Actions across 17 opcodes.">
 <meta name="theme-color" content="#07080A">
-<link rel="stylesheet" href="studio.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=projects2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="8-bit Harvard processor | M. Dharani Teja"><meta property="og:description" content="How a self-checking testbench exposed arithmetic and writeback errors across 65,536 input pairs.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="index.html#work">Skip to projects</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#story">Skip to project</a>
 <div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
 <header><a class="mark" href="index.html" aria-label="M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
 <nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="index.html#contact">Contact</a></nav>
 <button id="theme" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
-<main class="case"><a href="index.html#work">← All projects</a><h1>8-bit Harvard processor</h1><h2>Problem</h2><p>The original test read R12 before the load completed. A separate arithmetic check showed that 253 minus 3 produced 0 instead of 250.</p><h2>Approach</h2><p>I moved the register checks after writeback, corrected subtraction using the inverted second operand and carry-in, and widened the divider’s partial remainder to nine bits for divisors above 127.</p><h2>Result</h2><p>The program exercised 17 opcodes and a reserved instruction. Subtraction, multiplication and unsigned division each passed every pair of 8-bit inputs in simulation. The trace shows the first 14 instructions.</p><div class="stats"><div>17<span>Defined opcodes</span></div><div>32<span>Program instructions</span></div><div>65,536<span>Pairs per operation</span></div></div><div class="trace" aria-label="Processor test results"><small>ICARUS VERILOG / FIRST 14 OF 32 INSTRUCTIONS</small><strong>Program trace &nbsp; <b>PASS</b></strong>
-<div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div><h2>Processor report</h2><p>The assignment used a separate test program for signed complex addition. The simulation below produced 111 in R7 and 84 in R8. The synthesis and layout figures document the 45 nm implementation.</p>
-<h3>Simulation</h3><div class="evidence">
-<a href="harvard-results/01-simulation-waveform.png"><img loading="lazy" src="harvard-results/01-simulation-waveform.png" alt="Simulation waveform for the 8-bit Harvard processor">Fig. 1 · Simulation waveform ↗</a>
-<a href="harvard-results/02-simulation-output.png"><img loading="lazy" src="harvard-results/02-simulation-output.png" alt="Simulation output for the 8-bit Harvard processor">Fig. 2 · Simulation output ↗</a>
+<main id="story" class="case"><a href="index.html#work">← All projects</a><h1>8-bit Harvard processor</h1>
+<p class="lead">This 8-bit processor uses separate program and data memories. I tested how arithmetic, loads and stores update registers and memory.</p>
+<dl class="overview">
+  <div><dt>My role</dt><dd>I co-developed the RTL, fixed subtraction and division, and corrected when the testbench checks register values.</dd></div>
+  <div><dt>Tools</dt><dd>Verilog, Icarus Verilog and GitHub Actions</dd></div>
+  <div><dt>Outcome</dt><dd>A 32-instruction simulation exercised all 17 defined opcodes and a reserved instruction.</dd></div>
+</dl>
+<figure class="flow">
+<figcaption>Harvard architecture</figcaption>
+<div class="path" role="img" aria-label="Instruction memory feeds the decoder. Register operands go to the ALU for arithmetic. Loads and stores use a separate data memory.">
+  <div><b>Program memory</b><span>64 × 32 bits</span></div>
+  <span class="route" aria-hidden="true"></span>
+  <div><b>Decode</b><span>6-bit opcode</span></div>
+  <span class="route" aria-hidden="true"></span>
+  <div><b>Registers</b><span>32 × 8 bits</span></div>
+  <span class="route" aria-hidden="true"></span>
+  <div class="destinations">
+    <div><b>ALU</b><span>8-bit writeback</span></div>
+    <div><b>Data memory</b><span>256 × 8 bits</span></div>
+  </div>
 </div>
-<h3>Synthesis · Cadence Genus</h3><div class="evidence">
-<a href="harvard-results/03-schematic.png"><img loading="lazy" src="harvard-results/03-schematic.png" alt="Schematic for the 8-bit Harvard processor">Fig. 3 · Schematic ↗</a>
-<a href="harvard-results/04-timing-report.png"><img loading="lazy" src="harvard-results/04-timing-report.png" alt="Timing report for the 8-bit Harvard processor">Fig. 4 · Timing report ↗</a>
-<a href="harvard-results/05-power-report.png"><img loading="lazy" src="harvard-results/05-power-report.png" alt="Power report for the 8-bit Harvard processor">Fig. 5 · Power report ↗</a>
-<a href="harvard-results/06-gate-and-area-report.png"><img loading="lazy" src="harvard-results/06-gate-and-area-report.png" alt="Gate and area report for the 8-bit Harvard processor">Fig. 6 · Gate and area report ↗</a>
+<p>The register file supplies two operands. Arithmetic results write back to a register. Loads read from data memory into a register. Stores move a register value to data memory.</p>
+</figure>
+
+<h2>Verification scope</h2>
+
+<div class="stats"><div>17<span>Defined opcodes</span></div><div>32<span>Program instructions</span></div><div>65,536<span>Input pairs per operation</span></div></div><p>Subtraction, multiplication and unsigned division each passed all 65,536 pairs of 8-bit inputs. Those exhaustive checks cover three operations. The program trace below shows selected results from the first 14 instructions.</p>
+
+<h2>Debugging register writeback</h2>
+<p>The testbench read R12 before the load completed. I moved the check after writeback and confirmed that R12 held 21, the value stored in D0.</p>
+<p>A separate test returned 0 for 253 − 3. I corrected subtraction using the inverted second operand and carry-in. I also widened the divider’s partial remainder to nine bits for divisors above 127.</p>
+<div class="trace" role="group" aria-label="Processor test results"><small>ICARUS VERILOG / FIRST 14 OF 32 INSTRUCTIONS</small><strong>Program trace &nbsp; <b>PASS</b></strong>
+<div>R7 <span>5 + 5 + 5</span><b>15</b></div><div>R8 <span>7 + 7 + 7</span><b>21</b></div><div>R9 <span>21 / 15</span><b>1</b></div><div>D0 <span>Store R8</span><b>21</b></div><div>R12 <span>Load D0</span><b>21</b></div></div>
+<h2>Assignment results</h2><p>The assignment report used a separate test program for signed complex addition. The simulation below produced 111 in R7 and 84 in R8. The synthesis and layout figures document the 45 nm implementation.</p>
+<h3>Simulation</h3>
+<div class="evidence">
+<a href="harvard-results/01-simulation-waveform.png"><img loading="lazy" decoding="async" src="harvard-results/01-simulation-waveform.png" alt="Simulation waveform for the 8-bit Harvard processor">Fig. 1 · Simulation waveform ↗</a>
+<a href="harvard-results/02-simulation-output.png"><img loading="lazy" decoding="async" src="harvard-results/02-simulation-output.png" alt="Simulation output for the 8-bit Harvard processor">Fig. 2 · Simulation output ↗</a>
 </div>
-<h3>Physical design · Cadence Innovus</h3><div class="evidence">
-<a href="harvard-results/07-floorplan.png"><img loading="lazy" src="harvard-results/07-floorplan.png" alt="Floorplan for the 8-bit Harvard processor">Fig. 7 · Floorplan ↗</a>
-<a href="harvard-results/08-power-plan.png"><img loading="lazy" src="harvard-results/08-power-plan.png" alt="Power plan for the 8-bit Harvard processor">Fig. 8 · Power plan ↗</a>
-<a href="harvard-results/09-routing.png"><img loading="lazy" src="harvard-results/09-routing.png" alt="Routing for the 8-bit Harvard processor">Fig. 9 · Routing ↗</a>
-<a href="harvard-results/10-placement.png"><img loading="lazy" src="harvard-results/10-placement.png" alt="Placement for the 8-bit Harvard processor">Fig. 10 · Placement ↗</a>
-<a href="harvard-results/11-final-chip-layout.png"><img loading="lazy" src="harvard-results/11-final-chip-layout.png" alt="Final chip layout for the 8-bit Harvard processor">Fig. 11 · Final chip layout ↗</a>
+<h3>Synthesis · Cadence Genus</h3>
+<div class="evidence">
+<a href="harvard-results/03-schematic.png"><img loading="lazy" decoding="async" src="harvard-results/03-schematic.png" alt="Schematic for the 8-bit Harvard processor">Fig. 3 · Schematic ↗</a>
+<a href="harvard-results/04-timing-report.png"><img loading="lazy" decoding="async" src="harvard-results/04-timing-report.png" alt="Timing report for the 8-bit Harvard processor">Fig. 4 · Timing report ↗</a>
+<a href="harvard-results/05-power-report.png"><img loading="lazy" decoding="async" src="harvard-results/05-power-report.png" alt="Power report for the 8-bit Harvard processor">Fig. 5 · Power report ↗</a>
+<a href="harvard-results/06-gate-and-area-report.png"><img loading="lazy" decoding="async" src="harvard-results/06-gate-and-area-report.png" alt="Gate and area report for the 8-bit Harvard processor">Fig. 6 · Gate and area report ↗</a>
 </div>
-<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/Harvard-Processor">Repository</a><a class="ext" href="index.html#contact">Contact</a></div></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
+<h3>Physical design · Cadence Innovus</h3>
+<div class="evidence">
+<a href="harvard-results/07-floorplan.png"><img loading="lazy" decoding="async" src="harvard-results/07-floorplan.png" alt="Floorplan for the 8-bit Harvard processor">Fig. 7 · Floorplan ↗</a>
+<a href="harvard-results/08-power-plan.png"><img loading="lazy" decoding="async" src="harvard-results/08-power-plan.png" alt="Power plan for the 8-bit Harvard processor">Fig. 8 · Power plan ↗</a>
+<a href="harvard-results/09-routing.png"><img loading="lazy" decoding="async" src="harvard-results/09-routing.png" alt="Routing for the 8-bit Harvard processor">Fig. 9 · Routing ↗</a>
+<a href="harvard-results/10-placement.png"><img loading="lazy" decoding="async" srcset="assets/harvard-placement.webp 1x" src="harvard-results/10-placement.png" alt="Placement for the 8-bit Harvard processor">Fig. 10 · Placement ↗</a>
+<a href="harvard-results/11-final-chip-layout.png"><img loading="lazy" decoding="async" srcset="assets/harvard-layout.webp 1x" src="harvard-results/11-final-chip-layout.png" alt="Final chip layout for the 8-bit Harvard processor">Fig. 11 · Final chip layout ↗</a>
+</div>
+<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/Harvard-Processor">Processor repository</a><a class="ext" href="https://github.com/Dharaniteja19/Harvard-Processor/blob/main/tb.v">View testbench</a><a class="ext" href="index.html#contact">Contact</a></div></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
 <a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
 <div class="signature">DHARANI TEJA</div></footer>
 <script>const el=id=>document.getElementById(id);</script>
-<script src="workspace.js"></script></body></html>
+<script src="workspace.js?v=projects2"></script></body></html>
