@@ -10,7 +10,7 @@
 <title>Eagle OS | M. Dharani Teja</title>
 <meta name="description" content="A portable HTML desktop by Team StarLiners with independent browser storage and a virtual file system.">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="studio.css?v=22">
+<link rel="stylesheet" href="studio.css?v=23">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://dharaniteja19.github.io/eagle-os.html">
@@ -33,12 +33,16 @@
 <body id="top"><a class="skip" href="#story">Skip to project</a>
 <div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
 <header><a class="mark" href="index.html" aria-label="MDT — M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
-<nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="index.html#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="#contact">Contact</a></nav>
 <button type="button" id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
-<main id="story" class="case"><a href="index.html#work">← All projects</a><h1>Eagle OS</h1>
+<main id="story" class="case"><div class="case-bar">
+  <a href="index.html#work">← All projects</a>
+  <a href="https://github.com/Dharaniteja19/Self-replecating-web-os">View source <span aria-hidden="true">↗</span></a>
+</div>
+<h1>Eagle OS</h1>
 <p class="lead">A desktop that runs in the browser and exports a working copy of its saved files in one HTML document.</p>
 <dl class="overview">
-  <div><dt>My role</dt><dd>I implemented most of the browser desktop as part of a team.</dd></div>
+  <div><dt>My role</dt><dd>I implemented most of the desktop in a team project.</dd></div>
   <div><dt>Tools</dt><dd>HTML, CSS, JavaScript and browser storage</dd></div>
   <div><dt>Outcome</dt><dd>Each exported copy has its own storage key, so changes stay separate from the original desktop.</dd></div>
 </dl>
@@ -47,8 +51,12 @@
 <p>The exporter packages the interface, icons, saved files and preferences. It leaves out the Recycle Bin, open windows and unsaved edits.</p>
 
 <h2>Browser checks</h2>
-<p>Chrome checks passed at 1440 × 900 and 390 × 844. They covered login, launching apps, calculator input, malformed saves and the contents of exported copies.</p><svg class="graphic" viewBox="0 0 560 320" role="img" aria-label="Illustration of the Eagle OS desktop and Notepad window"><defs><linearGradient id="ocean" x2=".85" y2="1"><stop offset="0" stop-color="#121544"/><stop offset=".45" stop-color="#245da3"/><stop offset="1" stop-color="#087d83"/></linearGradient></defs><rect width="560" height="320" fill="url(#ocean)"/><path d="M-10 245 Q120 36 292 163 T590 52" fill="none" stroke="#76f5ed" opacity=".22" stroke-width="59"/><rect x="133" y="52" width="326" height="202" rx="12" fill="#061226" opacity=".4"/><rect x="126" y="45" width="326" height="202" rx="12" fill="#101c31"/><g font-family="Arial" fill="white"><text x="145" y="69" font-size="13">Notepad</text><text x="380" y="69">−　□　×</text><path stroke="#32465d" d="M126 82h326"/><text x="147" y="130" font-size="37" font-weight="700">Eagle OS</text><text x="149" y="157" font-size="15" fill="#b4cde7">A desktop in one HTML file.</text><path stroke="#d4ff00" stroke-width="2" d="M150 171v18"/><path fill="#ffd26d" d="M43 55h15l5 5h22v27H43Z"/><text x="35" y="105" font-size="12">Documents</text><rect y="270" width="560" height="50" fill="#071427" opacity=".85"/><g fill="#78c6ff"><path d="M34 286h8v8h-8z M44 286h8v8h-8z M34 296h8v8h-8z M44 296h8v8h-8z"/></g><text x="74" y="300" font-size="14">Start</text><text x="465" y="300" font-size="13">12:45 PM</text></g></svg><div class="actions"><a class="primary" href="https://dharaniteja19.github.io/Self-replecating-web-os/">Launch Eagle OS ↗</a><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os">Source code</a></div><p>Demo login: <code class="credentials">admin / admin1234</code>. Use sample data only.</p><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os/actions/workflows/desktop.yml">View test runs</a></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
+<p>Chrome checks passed at 1440 × 900 and 390 × 844. They covered login, launching apps, calculator input, malformed saves and the contents of exported copies.</p>
+<img class="graphic" loading="lazy" decoding="async" width="1280" height="780" src="eagle-desktop.jpg" srcset="assets/eagle-desktop.webp 1x" alt="Eagle OS desktop with the Start menu open, showing the file manager, Notepad and Calculator">
+<div class="actions"><a class="primary" href="https://dharaniteja19.github.io/Self-replecating-web-os/">Launch Eagle OS ↗</a><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os">Source code</a></div><p>Demo login: <code class="credentials">admin / admin1234</code>. Use sample data only.</p><a class="ext" href="https://github.com/Dharaniteja19/Self-replecating-web-os/actions/workflows/desktop.yml">View test runs</a>
+<a class="next-case" href="qc-ldpc.html"><small>Next project</small><span>QC-LDPC decoder <span aria-hidden="true">→</span></span></a>
+</main><footer id="contact"><small class="section-id">GET IN TOUCH</small><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
 <a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
 <div class="signature">DHARANI TEJA</div></footer>
-<script src="workspace.js?v=22"></script>
+<script src="workspace.js?v=23"></script>
 </body></html>

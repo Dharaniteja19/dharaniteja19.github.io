@@ -39,6 +39,27 @@ jobs:
                   assert.equal(res.status(),200,u);
                   if(new URL(u).hash) assert((await res.text()).includes('id="'+new URL(u).hash.slice(1)+'"'),u);
                 }
+                if(await page.locator('main.case').count()){
+                  assert.equal(await page.locator('header nav a').last().getAttribute('href'),'#contact');
+                  assert(await page.locator('.case-bar a[href^="https://github.com/"]').isVisible());
+                  const figures=page.locator('.evidence a');
+                  if(await figures.count()){
+                    const first=figures.first();
+                    await first.scrollIntoViewIfNeeded();
+                    await first.focus();
+                    await page.keyboard.press('Enter');
+                    const viewer=page.locator('dialog.figures');
+                    assert(await viewer.isVisible());
+                    await page.keyboard.press('ArrowLeft');
+                    assert.equal(await viewer.locator('img').getAttribute('src'),await figures.last().evaluate(a=>a.href));
+                    await viewer.locator('img').evaluate(im=>im.decode());
+                    await viewer.getByRole('button',{name:'Next figure'}).click();
+                    assert.equal(await viewer.locator('img').getAttribute('src'),await first.evaluate(a=>a.href));
+                    await checkWidth();
+                    await page.keyboard.press('Escape');
+                    assert(await first.evaluate(a=>document.activeElement===a));
+                  }
+                }
                 if(file!=='index.html')continue;
                 const color=theme==='light'?'rgb(68, 96, 0)':'rgb(212, 255, 0)';
                 assert.equal(await page.locator('.mark path').evaluate(n=>getComputedStyle(n).stroke),color);

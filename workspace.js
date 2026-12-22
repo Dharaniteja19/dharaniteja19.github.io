@@ -15,6 +15,9 @@ theme.onclick=()=>{
 
 // The ruler maps the page to one 7 ns FPGA clock period.
 const ruler = el('ticks'), needle = el('needle');
+const navTargets=[...document.querySelectorAll('header nav a[href^="#"]')]
+  .map(link=>({link,section:el(link.hash.slice(1))})).filter(item=>item.section);
+let currentLink;
 let pendingProgress=0;
 function progress(){
   if(pendingProgress)return;
@@ -23,6 +26,16 @@ function progress(){
 function updateRuler(){
   pendingProgress=0;
   const ratio = Math.max(0,Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+  const threshold=Math.max(115,innerHeight*.28);
+  let next;
+  for(const {section,link} of navTargets){
+    if(section.getBoundingClientRect().top<=threshold || (section.id==='contact' && ratio>=.999))next=link;
+  }
+  if(next!==currentLink){
+    currentLink?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current','location');
+    currentLink=next;
+  }
   needle.style.transform='translateX('+ratio*(innerWidth-2)+'px)';
   if(el('time')) el('time').textContent = (ratio*7).toFixed(2)+' ns';
 }
@@ -38,6 +51,82 @@ function ticks(){
 ticks();
 addEventListener('scroll',progress,{passive:true});
 addEventListener('resize',ticks);
+
+// Native dialogs retain focus and close with Escape. Keep pinch and vertical pan available.
+function bindPreview(dialog,image,step){
+  dialog.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();
+      step(event.key==='ArrowRight'?1:-1);
+    }
+  });
+  let start;
+  image.addEventListener('pointerdown',event=>{
+    start=event.isPrimary && event.pointerType==='touch' ? event : null;
+  });
+  image.addEventListener('pointercancel',()=>{start=null});
+  image.addEventListener('pointerup',event=>{
+    if(!start || event.pointerId!==start.pointerId)return;
+    const dx=event.clientX-start.clientX,dy=event.clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>42 && Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1);
+  });
+}
+
+// The underlying anchors still open the original report images without JavaScript.
+function createViewer(links){
+  const dialog=document.createElement('dialog');
+  dialog.className='figures';
+  dialog.setAttribute('aria-label','Project figures');
+  dialog.innerHTML=`
+    <div class="row">
+      <a class="source">Full-size image ↗</a>
+      <form method="dialog"><button type="submit" autofocus>Close ×</button></form>
+    </div>
+    <p aria-live="polite" aria-atomic="true"></p>
+    <div class="actions">
+      <button type="button" aria-label="Previous figure">←</button>
+      <output aria-label="Figure position"></output>
+      <button type="button" aria-label="Next figure">→</button>
+    </div>`;
+  const image=new Image();
+  const label=dialog.querySelector('p');
+  const [prev,next]=dialog.querySelectorAll('.actions button');
+  label.before(image);
+  document.body.append(dialog);
+
+  let current=0;
+  function show(index){
+    current=(index+links.length)%links.length;
+    const link=links[current];
+    image.alt=link.querySelector('img').alt;
+    image.src=link.href;
+    dialog.querySelector('a').href=link.href;
+    label.textContent=link.textContent.replace(/↗/g,'').trim();
+    dialog.querySelector('output').textContent=(current+1)+' / '+links.length;
+  }
+  prev.onclick=()=>show(current-1);
+  next.onclick=()=>show(current+1);
+  bindPreview(dialog,image,step=>show(current+step));
+  return index=>{
+    show(index);
+    dialog.showModal();
+  };
+}
+const figures=[...document.querySelectorAll('.evidence a')];
+if(figures.length && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+  let openFigure;
+  figures.forEach((link,index)=>{
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',event=>{
+      if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      if(!openFigure)openFigure=createViewer(figures);
+      openFigure(index);
+    });
+  });
+}
 
 if (el('silicon')) {
 const boards=[
@@ -115,26 +204,32 @@ function draw(animate){
 }
 tabs.forEach((t,i)=>t.onclick=()=>{index=i;layer='top';draw('switch')});
 layerButtons.forEach(btn=>btn.onclick=()=>{layer=btn.dataset.layer;draw('flip')});
-el('boardLink').onclick=el('zoom').onclick=()=>{if(!img.src) return;el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});el('large').alt=img.alt;el('caption').textContent=img.alt;el('viewer').showModal()};
+const viewer=el('viewer'), large=el('large');
+function updatePreview(){
+  large.src=img.src;
+  large.alt=el('caption').textContent=img.alt;
+  if(!noMotion())large.animate([{opacity:.35},{opacity:1}],{duration:180});
+}
+el('boardLink').onclick=el('zoom').onclick=()=>{
+  updatePreview();
+  viewer.showModal();
+};
 draw();
-const viewer=el('viewer');
 function cycle(step){
  const next=(index*3+layerButtons.findIndex(btn=>btn.dataset.layer===layer)+step+9)%9;
  index=Math.floor(next/3);
  layer=layerButtons[next%3].dataset.layer;
  draw();
- el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});
- el('large').alt=el('caption').textContent=img.alt;
+ updatePreview();
 }
 el('prev').onclick=()=>cycle(-1);
 el('next').onclick=()=>cycle(1);
-document.addEventListener('keydown',e=>{
- if(viewer.open&&e.key==='Escape'&&!document.fullscreenElement){
-   e.preventDefault();
-   viewer.close();
-   return;
- }
- if(viewer.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}
+bindPreview(viewer,large,cycle);
+viewer.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!document.fullscreenElement){
+    e.preventDefault();
+    viewer.close();
+  }
 });
 const expand=el('expand');
 expand.hidden=!document.fullscreenEnabled;
@@ -144,10 +239,10 @@ document.addEventListener('fullscreenchange',()=>{
 expand.onclick=async()=>{
  try{
  if(document.fullscreenElement)await document.exitFullscreen();
- else await el('large').requestFullscreen();
+ else await large.requestFullscreen();
  }catch{expand.hidden=true}
 };
-el('large').addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
+large.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
 
 // A square die grid clipped to a wafer, projected into the canvas.
 const canvas=el('silicon'), ctx=canvas.getContext('2d');

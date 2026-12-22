@@ -10,7 +10,7 @@
 <title>QC-LDPC decoder | M. Dharani Teja</title>
 <meta name="description" content="How a 14-core QC-LDPC decoder met a 7 ns clock target on ZedBoard, with routed timing and SimVision results.">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="studio.css?v=22">
+<link rel="stylesheet" href="studio.css?v=23">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://dharaniteja19.github.io/qc-ldpc.html">
@@ -33,14 +33,18 @@
 <body id="top"><a class="skip" href="#story">Skip to project</a>
 <div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
 <header><a class="mark" href="index.html" aria-label="MDT — M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
-<nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="index.html#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="#contact">Contact</a></nav>
 <button type="button" id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
-<main id="story" class="case"><a href="index.html#work">← All projects</a><h1>QC-LDPC decoder</h1>
+<main id="story" class="case"><div class="case-bar">
+  <a href="index.html#work">← All projects</a>
+  <a href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">View source <span aria-hidden="true">↗</span></a>
+</div>
+<h1>QC-LDPC decoder</h1>
 <p class="lead">This rate-1/2 decoder uses 14 pipelined check node cores to decode 648-bit codewords on ZedBoard.</p>
 <dl class="overview">
   <div><dt>My role</dt><dd>I designed the Min/Submin logic that selects a magnitude for each outgoing check node message.</dd></div>
   <div><dt>Tools</dt><dd>Verilog, Vivado, SimVision, Genus and Innovus</dd></div>
-  <div><dt>Outcome</dt><dd>Our team programmed the ZedBoard and demonstrated the decoder to faculty. We verified the outputs on the board. The figures below document simulation and implementation.</dd></div>
+  <div><dt>Outcome</dt><dd>Our team programmed the ZedBoard, checked the decoder outputs and demonstrated the system to faculty.</dd></div>
 </dl>
 
 <h2>How the check node works</h2>
@@ -60,7 +64,7 @@
 </figure>
 
 <h2>FPGA timing on ZedBoard</h2>
-<p>The MMCM generates the decoder clock from the board’s 100 MHz reference. Vivado reported positive setup and hold slack after routing at the 7 ns target.</p>
+<p>The MMCM generates the decoder clock from the board’s 100 MHz reference. Vivado reported positive setup and hold slack after routing at the 7 ns constraint. The corresponding 142.857 MHz is the design target, not a measured maximum frequency.</p>
 
 <div class="stats"><div>142.857 MHz<span>FPGA clock · 7 ns target</span></div><div>+0.172 ns<span>FPGA setup slack</span></div><div>+0.023 ns<span>FPGA hold slack</span></div></div>
 <a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard/blob/main/results/vivado/timing_impl.rpt">Vivado post-route timing report ↗</a>
@@ -73,8 +77,10 @@
 <div class="sources"><a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard/blob/main/result.md">ZedBoard results report ↗</a>
 <a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard/blob/main/results/verification/pipeline_and_board.txt">Verification log ↗</a>
 <a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard#cadence-innovus-physical-design">ASIC results ↗</a></div>
-<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">Repository</a><a class="ext" href="index.html#contact">Contact</a></div></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
+<div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">Repository</a><a class="ext" href="#contact">Contact</a></div>
+<a class="next-case" href="harvard-processor.html"><small>Next project</small><span>8-bit Harvard processor <span aria-hidden="true">→</span></span></a>
+</main><footer id="contact"><small class="section-id">GET IN TOUCH</small><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
 <a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
 <div class="signature">DHARANI TEJA</div></footer>
-<script src="workspace.js?v=22"></script>
+<script src="workspace.js?v=23"></script>
 </body></html>
