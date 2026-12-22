@@ -48,7 +48,7 @@ const boards=[
     "desc": "Four comparator channels and four LED indicators make battery voltage visible at a glance. Each trimmer provides an adjustment point for a switching threshold.",
     "note": "The battery holder is on the left. Follow the four comparator channels to the indicator LEDs on the opposite edge.",
     "holes": 56,
-    "size": "136.91 × 79.88 mm",
+    "size": "136.91 Ã— 79.88 mm",
     "date": "07-10-2026",
     "project": "Battery_Monitor.PrjPcb",
     "schematic": "Battery_Monitor_schematic.SchDoc",
@@ -65,7 +65,7 @@ const boards=[
     "desc": "A single LM317 regulator with a feedback network, a protection diode and terminal connections. The design combines surface-mount and through-hole footprints.",
     "note": "The layout has two terminal blocks. D1 is present in the layout but has no imported 3D body.",
     "holes": 28,
-    "size": "52.20 × 20.07 mm",
+    "size": "52.20 Ã— 20.07 mm",
     "date": "11-11-2026",
     "project": "Dual_adjustable_LM317_supply_A.PrjPcb",
     "schematic": "Sheet1.SchDoc",
@@ -82,7 +82,7 @@ const boards=[
     "desc": "An analog waveform generator using a switching stage and an integrator. The switching stage reverses the direction of the voltage ramp at each threshold.",
     "note": "The two eight-pin footprints are U1 and U2. Their op-amp bodies are absent from the imported 3D models.",
     "holes": 34,
-    "size": "75.95 × 52.45 mm",
+    "size": "75.95 Ã— 52.45 mm",
     "date": "13-10-2026",
     "project": "triangular_wave_generator.PrjPcb",
     "schematic": "triangular_wave_gen.SchDoc",
@@ -101,16 +101,16 @@ const noMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(animate){
  const b=boards[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
  el('side').textContent=layers[layer];
- el('device').textContent=b.chip+'  ·  2 layers';
+ el('device').textContent=b.chip+'  Â·  2 layers';
  el('name').textContent=b.title;el('desc').textContent=b.desc;
  el('specs').innerHTML='<div><b>'+b.size+'</b>Profile</div><div><b>'+b.holes+'</b>Drill locations</div><div><b>0</b>DRC violations</div>';
  el('notes').textContent=b.note;const folder = 'https://github.com/Dharaniteja19/Altium-PCB-Designs/tree/main/' + b.folder;
  for (const id of ['study','name']) el(id).href=folder;
- img.alt=b.title+' — '+layers[layer];img.src=b[layer];
+ img.alt=b.title+' â€” '+layers[layer];img.src=b[layer];
  el('boardLink').setAttribute('aria-label','Enlarge '+img.alt);
  layerButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===layer)));
  el('saveview').href=b[layer];el('saveview').download=b[layer];
- el('paths').innerHTML=[b.project,b.schematic,b.layout].map(x=>'<code>'+x+'</code>').join('')+'<p>Saved design rule check · '+b.date+'</p>';
+ el('paths').innerHTML=[b.project,b.schematic,b.layout].map(x=>'<code>'+x+'</code>').join('')+'<p>Saved design rule check Â· '+b.date+'</p>';
  if(animate&&!noMotion())img.animate([{transform:animate==='flip'?'rotateY(85deg)':'translateY(16px) scale(.95)',opacity:.25},{transform:'none',opacity:1}],{duration:490,easing:'cubic-bezier(.2,.8,.2,1)'})
 }
 tabs.forEach((t,i)=>t.onclick=()=>{index=i;layer='top';draw('switch')});
@@ -306,16 +306,27 @@ new ResizeObserver(resizeWafer).observe(canvas);
 addEventListener('resize',resizeWafer);
 compact.addEventListener('change',()=>{built=false;building=null;schedulePaint()});
 theme.addEventListener('click',schedulePaint);
+let touchEnd;
 function clearProbe(){
+  clearTimeout(touchEnd);
   if(pointer){pointer=null;schedulePaint()}
 }
-canvas.addEventListener('pointermove',e=>{
-  if(noMotion()||e.pointerType==='touch')return clearProbe();
+function trackProbe(e){
+  if(!e.isPrimary||noMotion())return;
+  clearTimeout(touchEnd);
   const rect=canvas.getBoundingClientRect();
   pointer={x:(e.clientX-rect.left)*640/rect.width,y:(e.clientY-rect.top)*640/rect.height};
   schedulePaint();
+}
+canvas.addEventListener('pointerdown',trackProbe);
+canvas.addEventListener('pointermove',trackProbe);
+canvas.addEventListener('pointerup',e=>{
+  // Give taps time to register before the particles spring back.
+  if(e.isPrimary&&e.pointerType==='touch'&&pointer)touchEnd=setTimeout(clearProbe,180);
 });
-canvas.addEventListener('pointerleave',clearProbe);
+canvas.addEventListener('pointerleave',e=>{
+  if(e.isPrimary&&e.pointerType!=='touch')clearProbe();
+});
 canvas.addEventListener('pointercancel',clearProbe);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
   pointer=null;

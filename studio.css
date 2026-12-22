@@ -47,7 +47,7 @@ em{color:var(--acid);font-style:normal}
 .primary,button[aria-pressed=true]:not(#theme){background:var(--acid);color:var(--bg);border-color:var(--acid)}
 .primary:hover{color:var(--bg);filter:brightness(.88)}
 .wafer{position:absolute;width:55%;aspect-ratio:1;right:-3%;top:53%;transform:translateY(-50%);color:var(--sub);user-select:none}
-canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom}
 .tag,.callout{position:absolute;pointer-events:none;font-size:13px}
 .tag{bottom:10%;right:5%}
 .callout{top:11%;left:6%;color:var(--acid)}
@@ -72,7 +72,12 @@ output{color:var(--sub);margin-right:12px}
 .light :is(.callout,.description small){color:#344b00}
 .light :is(.tag,.section-id){color:#383e45}
 .project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project[href="#boards"] img{object-fit:contain;padding:8px}
-.project:hover img{transform:scale(1.035)}
+@media(hover:hover){.project:hover img{transform:scale(1.035)}}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+  .project:active img,.rail:not(.grid) .project[aria-current=true] img{transform:scale(1.035)}
+  .project:active h3{color:var(--acid)}
+  button:active,.hero .actions a:active{transform:scale(.96)}
+}
 .description,.bento article,.panels article,.panel{padding:clamp(20px,2vw,34px)}
 .description h3,.bio h3,.panels h3{margin:13px 0}
 .description{container-type:inline-size;padding:18px}
@@ -130,8 +135,8 @@ footer .row>a{font-size:clamp(19px,2.15vw,35px);letter-spacing:-.03em}
 @media(max-width:700px){
 body{--width:90vw}header{width:94%;top:32px;padding:2px 5px 2px 11px;gap:5px;justify-content:space-between}
 .mark{font-size:12px;gap:0;color:transparent;width:44px;overflow:hidden;text-indent:-9999px}.mark svg{flex:none}nav{font-size:13px;gap:10px}nav a{min-width:44px}
-section{padding:40px 0}.hero{display:block;padding:123px 0 44px;min-height:0}
-h1{font-size:28.6vw;margin:20px 0 13px}.hero p{line-height:1.4}
+section{padding:40px 0}.hero{display:block;padding:106px 0 24px;min-height:0}
+h1{font-size:28.6vw;margin:20px 0 13px}.hero h1{font-size:clamp(22vw,13svh,26vw);margin-top:14px}.hero p{line-height:1.4}
 .wafer{width:100%;position:relative;right:auto;transform:none;top:auto;margin:-6px auto 0}
 .tag{right:0;bottom:5%}.callout{left:1%;top:5%}
 .hero .actions{margin-top:18px}.hero a{height:46px;padding:0 18px;gap:18px}
