@@ -1,17 +1,40 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' 'sha256-nKdmFXSzxzvNKZekitPTfiljfSxFjEYqlvUuqhV5N0c='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080A">
+<script>try{if(localStorage.getItem('mdt-theme')==='light'){document.documentElement.classList.add('light');document.querySelector('meta[name="theme-color"]').content='#f5f6ef'}}catch{}</script>
 <title>8-bit Harvard processor | M. Dharani Teja</title>
 <meta name="description" content="Testing an 8-bit Harvard processor with Verilog, Icarus Verilog and GitHub Actions across 17 opcodes.">
-<meta name="theme-color" content="#07080A">
-<link rel="preload" href="anton.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=projects2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
-<meta property="og:type" content="website"><meta property="og:title" content="8-bit Harvard processor | M. Dharani Teja"><meta property="og:description" content="How a self-checking testbench exposed arithmetic and writeback errors across 65,536 input pairs.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/battery-angled.png"><meta property="og:image:alt" content="Battery monitor PCB designed in Altium"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#story">Skip to project</a>
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css?v=22">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dharaniteja19.github.io/harvard-processor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M. Dharani Teja">
+<meta property="og:url" content="https://dharaniteja19.github.io/harvard-processor.html">
+<meta property="og:title" content="8-bit Harvard processor | M. Dharani Teja">
+<meta property="og:description" content="Testing an 8-bit Harvard processor with Verilog, Icarus Verilog and GitHub Actions across 17 opcodes.">
+<meta property="og:image" content="https://dharaniteja19.github.io/harvard-results/11-final-chip-layout.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Final 8-bit Harvard processor layout in Innovus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="8-bit Harvard processor | M. Dharani Teja">
+<meta name="twitter:description" content="Testing an 8-bit Harvard processor with Verilog, Icarus Verilog and GitHub Actions across 17 opcodes.">
+<meta name="twitter:image" content="https://dharaniteja19.github.io/harvard-results/11-final-chip-layout.png">
+<meta name="twitter:image:alt" content="Final 8-bit Harvard processor layout in Innovus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}, "@id": "https://dharaniteja19.github.io/#person", "url": "https://dharaniteja19.github.io/"}, {"@type": "WebPage", "url": "https://dharaniteja19.github.io/harvard-processor.html", "name": "8-bit Harvard processor | M. Dharani Teja", "description": "Testing an 8-bit Harvard processor with Verilog, Icarus Verilog and GitHub Actions across 17 opcodes.", "image": "https://dharaniteja19.github.io/harvard-results/11-final-chip-layout.png", "author": {"@id": "https://dharaniteja19.github.io/#person"}}]}</script>
+</head>
+<body id="top"><a class="skip" href="#story">Skip to project</a>
 <div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
-<header><a class="mark" href="index.html" aria-label="M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
+<header><a class="mark" href="index.html" aria-label="MDT — M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
 <nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="index.html#contact">Contact</a></nav>
-<button id="theme" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<button type="button" id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 <main id="story" class="case"><a href="index.html#work">← All projects</a><h1>8-bit Harvard processor</h1>
 <p class="lead">This 8-bit processor uses separate program and data memories. I tested how arithmetic, loads and stores update registers and memory.</p>
 <dl class="overview">
@@ -48,26 +71,26 @@
 <h2>Assignment results</h2><p>The assignment report used a separate test program for signed complex addition. The simulation below produced 111 in R7 and 84 in R8. The synthesis and layout figures document the 45 nm implementation.</p>
 <h3>Simulation</h3>
 <div class="evidence">
-<a href="harvard-results/01-simulation-waveform.png"><img loading="lazy" decoding="async" src="harvard-results/01-simulation-waveform.png" alt="Simulation waveform for the 8-bit Harvard processor">Fig. 1 · Simulation waveform ↗</a>
-<a href="harvard-results/02-simulation-output.png"><img loading="lazy" decoding="async" src="harvard-results/02-simulation-output.png" alt="Simulation output for the 8-bit Harvard processor">Fig. 2 · Simulation output ↗</a>
+<a href="harvard-results/01-simulation-waveform.png"><img width="1666" height="564" loading="lazy" decoding="async" src="harvard-results/01-simulation-waveform.png" alt="Simulation waveform for the 8-bit Harvard processor">Fig. 1 · Simulation waveform ↗</a>
+<a href="harvard-results/02-simulation-output.png"><img width="636" height="199" loading="lazy" decoding="async" src="harvard-results/02-simulation-output.png" alt="Simulation output for the 8-bit Harvard processor">Fig. 2 · Simulation output ↗</a>
 </div>
 <h3>Synthesis · Cadence Genus</h3>
 <div class="evidence">
-<a href="harvard-results/03-schematic.png"><img loading="lazy" decoding="async" src="harvard-results/03-schematic.png" alt="Schematic for the 8-bit Harvard processor">Fig. 3 · Schematic ↗</a>
-<a href="harvard-results/04-timing-report.png"><img loading="lazy" decoding="async" src="harvard-results/04-timing-report.png" alt="Timing report for the 8-bit Harvard processor">Fig. 4 · Timing report ↗</a>
-<a href="harvard-results/05-power-report.png"><img loading="lazy" decoding="async" src="harvard-results/05-power-report.png" alt="Power report for the 8-bit Harvard processor">Fig. 5 · Power report ↗</a>
-<a href="harvard-results/06-gate-and-area-report.png"><img loading="lazy" decoding="async" src="harvard-results/06-gate-and-area-report.png" alt="Gate and area report for the 8-bit Harvard processor">Fig. 6 · Gate and area report ↗</a>
+<a href="harvard-results/03-schematic.png"><img width="1920" height="1080" loading="lazy" decoding="async" src="harvard-results/03-schematic.png" alt="Schematic for the 8-bit Harvard processor">Fig. 3 · Schematic ↗</a>
+<a href="harvard-results/04-timing-report.png"><img width="1920" height="1014" loading="lazy" decoding="async" src="harvard-results/04-timing-report.png" alt="Timing report for the 8-bit Harvard processor">Fig. 4 · Timing report ↗</a>
+<a href="harvard-results/05-power-report.png"><img width="904" height="398" loading="lazy" decoding="async" src="harvard-results/05-power-report.png" alt="Power report for the 8-bit Harvard processor">Fig. 5 · Power report ↗</a>
+<a href="harvard-results/06-gate-and-area-report.png"><img width="862" height="444" loading="lazy" decoding="async" src="harvard-results/06-gate-and-area-report.png" alt="Gate and area report for the 8-bit Harvard processor">Fig. 6 · Gate and area report ↗</a>
 </div>
 <h3>Physical design · Cadence Innovus</h3>
 <div class="evidence">
-<a href="harvard-results/07-floorplan.png"><img loading="lazy" decoding="async" src="harvard-results/07-floorplan.png" alt="Floorplan for the 8-bit Harvard processor">Fig. 7 · Floorplan ↗</a>
-<a href="harvard-results/08-power-plan.png"><img loading="lazy" decoding="async" src="harvard-results/08-power-plan.png" alt="Power plan for the 8-bit Harvard processor">Fig. 8 · Power plan ↗</a>
-<a href="harvard-results/09-routing.png"><img loading="lazy" decoding="async" src="harvard-results/09-routing.png" alt="Routing for the 8-bit Harvard processor">Fig. 9 · Routing ↗</a>
-<a href="harvard-results/10-placement.png"><img loading="lazy" decoding="async" srcset="assets/harvard-placement.webp 1x" src="harvard-results/10-placement.png" alt="Placement for the 8-bit Harvard processor">Fig. 10 · Placement ↗</a>
-<a href="harvard-results/11-final-chip-layout.png"><img loading="lazy" decoding="async" srcset="assets/harvard-layout.webp 1x" src="harvard-results/11-final-chip-layout.png" alt="Final chip layout for the 8-bit Harvard processor">Fig. 11 · Final chip layout ↗</a>
+<a href="harvard-results/07-floorplan.png"><img width="1920" height="1014" loading="lazy" decoding="async" src="harvard-results/07-floorplan.png" alt="Floorplan for the 8-bit Harvard processor">Fig. 7 · Floorplan ↗</a>
+<a href="harvard-results/08-power-plan.png"><img width="940" height="807" loading="lazy" decoding="async" src="harvard-results/08-power-plan.png" alt="Power plan for the 8-bit Harvard processor">Fig. 8 · Power plan ↗</a>
+<a href="harvard-results/09-routing.png"><img width="1093" height="841" loading="lazy" decoding="async" src="harvard-results/09-routing.png" alt="Routing for the 8-bit Harvard processor">Fig. 9 · Routing ↗</a>
+<a href="harvard-results/10-placement.png"><img width="1920" height="1080" loading="lazy" decoding="async" srcset="assets/harvard-placement.webp 1x" src="harvard-results/10-placement.png" alt="Placement for the 8-bit Harvard processor">Fig. 10 · Placement ↗</a>
+<a href="harvard-results/11-final-chip-layout.png"><img width="1920" height="1080" loading="lazy" decoding="async" srcset="assets/harvard-layout.webp 1x" src="harvard-results/11-final-chip-layout.png" alt="Final chip layout for the 8-bit Harvard processor">Fig. 11 · Final chip layout ↗</a>
 </div>
 <div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/Harvard-Processor">Processor repository</a><a class="ext" href="https://github.com/Dharaniteja19/Harvard-Processor/blob/main/tb.v">View testbench</a><a class="ext" href="index.html#contact">Contact</a></div></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
 <a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
 <div class="signature">DHARANI TEJA</div></footer>
-<script>const el=id=>document.getElementById(id);</script>
-<script src="workspace.js?v=projects2"></script></body></html>
+<script src="workspace.js?v=22"></script>
+</body></html>

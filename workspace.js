@@ -1,9 +1,12 @@
+const el=id=>document.getElementById(id);
 const theme=el('theme');
 function setTheme(light){
+ document.documentElement.classList.toggle('light',light);
  document.body.classList.toggle('light',light);
- theme.setAttribute('aria-pressed',String(light));
+ theme.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+ document.querySelector('meta[name="theme-color"]').content=light?'#f5f6ef':'#07080A';
 }
-try{setTheme(localStorage.getItem('mdt-theme')==='light')}catch{}
+setTheme(document.documentElement.classList.contains('light'));
 theme.onclick=()=>{
  const light=!document.body.classList.contains('light');
  setTheme(light);
@@ -12,13 +15,19 @@ theme.onclick=()=>{
 
 // The ruler maps the page to one 7 ns FPGA clock period.
 const ruler = el('ticks'), needle = el('needle');
+let pendingProgress=0;
 function progress(){
+  if(pendingProgress)return;
+  pendingProgress=requestAnimationFrame(updateRuler);
+}
+function updateRuler(){
+  pendingProgress=0;
   const ratio = Math.max(0,Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight)));
-  needle.style.left = ratio*(innerWidth-2)+'px';
+  needle.style.transform='translateX('+ratio*(innerWidth-2)+'px)';
   if(el('time')) el('time').textContent = (ratio*7).toFixed(2)+' ns';
 }
 function ticks(){
-  const count = innerWidth < 700 ? 4 : 8;
+  const count = matchMedia('(width < 700px)').matches ? 4 : 8;
   ruler.replaceChildren(...Array.from({length:count},(_,i)=>{
     const tick = document.createElement('span');
     tick.textContent = (7*i/(count-1)).toFixed(count===4?1:0)+' ns';
@@ -31,6 +40,115 @@ addEventListener('scroll',progress,{passive:true});
 addEventListener('resize',ticks);
 
 if (el('silicon')) {
+const boards=[
+  {
+    "slug": "battery",
+    "title": "Battery monitor",
+    "chip": "LM339N",
+    "desc": "Four comparator channels and four LED indicators make battery voltage visible at a glance. Each trimmer provides an adjustment point for a switching threshold.",
+    "note": "The battery holder is on the left. Follow the four comparator channels to the indicator LEDs on the opposite edge.",
+    "holes": 56,
+    "size": "136.91 × 79.88 mm",
+    "date": "07-10-2026",
+    "project": "Battery_Monitor.PrjPcb",
+    "schematic": "Battery_Monitor_schematic.SchDoc",
+    "layout": "Battery_Monitor_pcb.PcbDoc",
+    "top": "battery-angled.webp",
+    "bot": "battery-reverse.webp",
+    "assembly": "battery-overhead.webp",
+    "folder": "Battery_Monitor"
+  },
+  {
+    "slug": "supply",
+    "title": "LM317 supply",
+    "chip": "LM317KCS",
+    "desc": "A single LM317 regulator with a feedback network, a protection diode and terminal connections. The design combines surface-mount and through-hole footprints.",
+    "note": "The layout has two terminal blocks. D1 is present in the layout but has no imported 3D body.",
+    "holes": 28,
+    "size": "52.20 × 20.07 mm",
+    "date": "11-11-2026",
+    "project": "Dual_adjustable_LM317_supply_A.PrjPcb",
+    "schematic": "Sheet1.SchDoc",
+    "layout": "PCB1.PcbDoc",
+    "top": "supply-angled.webp",
+    "bot": "supply-reverse.webp",
+    "assembly": "supply-overhead.webp",
+    "folder": "LM317_Adjustable_Supply"
+  },
+  {
+    "slug": "triangle",
+    "title": "Triangle-wave generator",
+    "chip": "LM741",
+    "desc": "An analog waveform generator using a switching stage and an integrator. The switching stage reverses the direction of the voltage ramp at each threshold.",
+    "note": "The two eight-pin footprints are U1 and U2. Their op-amp bodies are absent from the imported 3D models.",
+    "holes": 34,
+    "size": "75.95 × 52.45 mm",
+    "date": "13-10-2026",
+    "project": "triangular_wave_generator.PrjPcb",
+    "schematic": "triangular_wave_gen.SchDoc",
+    "layout": "triangular_wave_gen.PcbDoc",
+    "top": "triangle-angled.webp",
+    "bot": "triangle-reverse.webp",
+    "assembly": "triangle-overhead.webp",
+    "folder": "Triangle_Wave_Generator"
+  }
+];
+let index=0,layer='top';
+const layers={top:'3D / Angled view',bot:'3D / Opposite angle',assembly:'3D / Overhead'};
+const layerButtons=[...document.querySelectorAll('[data-layer]')];
+const tabs=[...document.querySelectorAll('.chooser button')],img=el('pcb');
+const noMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(animate){
+ const b=boards[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
+ el('side').textContent=layers[layer];
+ el('device').textContent=b.chip+'  ·  2 layers';
+ el('name').textContent=b.title;el('desc').textContent=b.desc;
+ el('specs').innerHTML='<div><b>'+b.size+'</b>Profile</div><div><b>'+b.holes+'</b>Drill locations</div><div><b>0</b>DRC violations</div>';
+ el('notes').textContent=b.note;const folder = 'https://github.com/Dharaniteja19/Altium-PCB-Designs/tree/main/' + b.folder;
+ for (const id of ['study','name']) el(id).href=folder;
+ img.alt=b.title+' — '+layers[layer];img.src=b[layer];
+ el('boardLink').setAttribute('aria-label','Enlarge '+img.alt);
+ layerButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layer===layer)));
+ el('saveview').href=b[layer];el('saveview').download=b[layer];
+ el('paths').innerHTML=[b.project,b.schematic,b.layout].map(x=>'<code>'+x+'</code>').join('')+'<p>Saved design rule check · '+b.date+'</p>';
+ if(animate&&!noMotion())img.animate([{transform:animate==='flip'?'rotateY(85deg)':'translateY(16px) scale(.95)',opacity:.25},{transform:'none',opacity:1}],{duration:490,easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+tabs.forEach((t,i)=>t.onclick=()=>{index=i;layer='top';draw('switch')});
+layerButtons.forEach(btn=>btn.onclick=()=>{layer=btn.dataset.layer;draw('flip')});
+el('boardLink').onclick=el('zoom').onclick=()=>{if(!img.src) return;el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});el('large').alt=img.alt;el('caption').textContent=img.alt;el('viewer').showModal()};
+draw();
+const viewer=el('viewer');
+function cycle(step){
+ const next=(index*3+layerButtons.findIndex(btn=>btn.dataset.layer===layer)+step+9)%9;
+ index=Math.floor(next/3);
+ layer=layerButtons[next%3].dataset.layer;
+ draw();
+ el('large').src=img.src;if(!noMotion())el('large').animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:240});
+ el('large').alt=el('caption').textContent=img.alt;
+}
+el('prev').onclick=()=>cycle(-1);
+el('next').onclick=()=>cycle(1);
+document.addEventListener('keydown',e=>{
+ if(viewer.open&&e.key==='Escape'&&!document.fullscreenElement){
+   e.preventDefault();
+   viewer.close();
+   return;
+ }
+ if(viewer.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}
+});
+const expand=el('expand');
+expand.hidden=!document.fullscreenEnabled;
+document.addEventListener('fullscreenchange',()=>{
+ expand.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';
+});
+expand.onclick=async()=>{
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await el('large').requestFullscreen();
+ }catch{expand.hidden=true}
+};
+el('large').addEventListener('keydown',e=>{if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen()});
+
 // A square die grid clipped to a wafer, projected into the canvas.
 const canvas=el('silicon'), ctx=canvas.getContext('2d');
 let seed=71;
@@ -39,12 +157,15 @@ const particles=[], radius=264;
 const project=(x,y)=>[320+.87*x-.49*y,319+.405*x+.72*y];
 const compact=matchMedia('(width < 600px)');
 const groups=Array.from({length:30},()=>[]);
-function buildGrid(){
+// Yield between batches so a cold font and canvas do not block navigation.
+function* buildGrid(){
+  let slice=performance.now();
   const step=compact.matches?3:2.25;
   seed=71;
   particles.length=0;
   groups.forEach(group=>group.length=0);
   for(let y=-radius;y<=radius;y+=step){
+    if(performance.now()-slice>=4){yield; slice=performance.now()}
     for(let x=-radius;x<=radius;x+=step){
       const r=Math.hypot(x,y);
       if(r>radius || Math.hypot(x,y-radius)<10)continue;
@@ -66,7 +187,7 @@ function buildGrid(){
   }
   particles.forEach(p=>groups[p.color].push(p));
 }
-buildGrid();
+let built=false,building;
 let pointer=null,request=0,visible=false,dirty=true;
 function drawProbe(light){
   // Invert the wafer projection to locate the 45-unit cell under the pointer.
@@ -103,6 +224,14 @@ function drawProbe(light){
 }
 function paint(){
   request=0;
+  if(!built){
+    building ??= buildGrid();
+    if(!building.next().done){schedulePaint();return}
+    built=true;
+    building=null;
+    schedulePaint();
+    return;
+  }
   dirty=false;
   const light=document.body.classList.contains('light');
   const scale=canvas.width/640;
@@ -133,8 +262,9 @@ function paint(){
     ctx.fillStyle='rgba('+palette[Math.floor(i/10)]+','+(.10+(i%10)*.10)+')';
     for(const p of group){
       if(pointer){
-        const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);
-        if(d<78){
+        const dx=p.x-pointer.x,dy=p.y-pointer.y,d2=dx*dx+dy*dy;
+        if(d2<78*78){
+          const d=Math.sqrt(d2);
           const kick=(1-d/78)*7/(d+.1);
           p.vx+=dx*kick;p.vy+=dy*kick;
         }
@@ -147,6 +277,7 @@ function paint(){
     }
   });
   drawProbe(light);
+  if(!canvas.dataset.ready)canvas.dataset.ready='true';
   if(moving&&!noMotion())schedulePaint();
 }
 function schedulePaint(){
@@ -171,10 +302,9 @@ function resizeWafer(){
   canvas.width=canvas.height=size;
   schedulePaint();
 }
-resizeWafer();
 new ResizeObserver(resizeWafer).observe(canvas);
 addEventListener('resize',resizeWafer);
-compact.addEventListener('change',()=>{buildGrid();schedulePaint()});
+compact.addEventListener('change',()=>{built=false;building=null;schedulePaint()});
 theme.addEventListener('click',schedulePaint);
 function clearProbe(){
   if(pointer){pointer=null;schedulePaint()}
@@ -197,6 +327,11 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
 const rail=document.querySelector('.rail'),cards=[...rail.children];
 let current=0,drag=null,suppress=false,grid=false;
 const toggle=el('viewAll');
+// Some engines don't apply :focus-visible after a programmatic focus change.
+document.addEventListener('keydown',e=>{
+  if(['Tab','ArrowRight','ArrowLeft'].includes(e.key))rail.classList.add('keys');
+});
+document.addEventListener('pointerdown',()=>rail.classList.remove('keys'));
 function setGrid(showAll){
   grid=showAll;
   rail.classList.toggle('grid',grid);
@@ -212,18 +347,26 @@ function setGrid(showAll){
   }else{
     rail.tabIndex=0;
     el('work').setAttribute('aria-roledescription','carousel');
-    selectCard(current);
+    selectCard(current, toggle.parentElement.hidden);
   }
   progress();
 }
-toggle.onclick=()=>setGrid(!grid);
+toggle.onclick=event=>{
+  setGrid(!grid);
+  // WebKit can skip links during Tab navigation. Enter the grid on activation.
+  if(grid && event.detail===0){
+    rail.classList.add('keys');
+    cards[0].focus();
+  }
+};
 setGrid(false);
 toggle.parentElement.hidden=false;
-function selectCard(n){
+function selectCard(n,initial=false){
   if(grid)return;
   current=(n+cards.length)%cards.length;
   cards.forEach((card,i)=>card.setAttribute('aria-current',String(i===current)));
   el('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  if(initial)return;
   const target=cards[current].getBoundingClientRect(),box=rail.getBoundingClientRect();
   const left=rail.scrollLeft+target.left-box.left-9;
   rail.scrollTo({left,behavior:noMotion()?'instant':'smooth'});
@@ -231,7 +374,16 @@ function selectCard(n){
 el('back').onclick=()=>selectCard(current-1);
 el('forward').onclick=()=>selectCard(current+1);
 el('work').addEventListener('keydown',e=>{
-  if(grid||e.target===toggle||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(grid){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      const i=cards.indexOf(e.target);
+      e.preventDefault();
+      cards[i<0?0:(i+cards.length+(e.key==='ArrowRight'?1:-1))%cards.length].focus();
+    }
+    return;
+  }
+  if(e.target===toggle)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
     e.preventDefault();
     selectCard(current+(e.key==='ArrowRight'?1:-1));

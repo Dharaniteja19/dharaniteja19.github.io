@@ -21,7 +21,7 @@ jobs:
           (async()=>{
             const browser = await chromium.launch({channel:'chrome'});
             const errors = [];
-            const pages = ['index.html','harvard-processor.html','qc-ldpc.html','monkey-guard.html','eagle-os.html'];
+            const pages = ['index.html','harvard-processor.html','qc-ldpc.html','monkey-guard.html','eagle-os.html','404.html'];
             for (const width of [1366,390]) for (const theme of ['dark','light']) {
               const page = await browser.newPage({viewport:{width,height:844}});
               page.setDefaultTimeout(6000);
@@ -47,7 +47,7 @@ jobs:
                 assert(await page.locator('#silicon').isVisible());
                 const active = page.locator('.project[aria-current=true]');
                 await page.locator('#forward').click();
-                assert.equal(await active.getAttribute('href'),'#boards');
+                assert.equal(await active.getAttribute('href'),'harvard-processor.html');
                 await page.keyboard.press('ArrowLeft');
                 assert.equal(await active.getAttribute('href'),'qc-ldpc.html');
                 await page.locator('#back').click();
@@ -59,6 +59,8 @@ jobs:
                 assert.equal(await page.locator('.grid .project').count(),5);
                 assert.equal(await page.locator('#forward').isVisible(),false);
                 await checkWidth();
+                assert(await page.locator('.grid .project').first().evaluate(el=>el===document.activeElement));
+                await view.focus();
                 await page.keyboard.press('Space');
                 assert(await page.locator('#forward').isVisible());
                 assert.equal(await active.getAttribute('href'),'qc-ldpc.html');

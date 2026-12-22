@@ -1,9 +1,12 @@
-@font-face{font-family:Anton;src:url(anton.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+/* Advance widths from the local display strings. Anton hhea metrics: 2409 / 674 / 2048. */
+@font-face{font-family:AntonImpact;src:local("Impact");size-adjust:91.6%;ascent-override:128.41%;descent-override:35.93%;line-gap-override:0%}
+@font-face{font-family:AntonArial;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold"),local("Arial");size-adjust:69%;ascent-override:170.47%;descent-override:47.7%;line-gap-override:0%}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:110px;scroll-behavior:smooth}
 body{overflow-wrap:break-word;--bg:#07080A;--card:#101216;--text:#F2F2EE;--acid:#D4FF00;--sub:#bdc3cc;--edge:#68737e;--line:#2b3035;--grid:#ffffff07;--width:min(88vw,1490px);margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif;color-scheme:dark}
-body.light{--bg:#f5f6ef;--card:#fff;--text:#101216;--acid:#446000;--sub:#444b53;--edge:#77806e;--line:#cbd0c5;--grid:#1925080b;color-scheme:light}
+html.light body{--bg:#f5f6ef;--card:#fff;--text:#101216;--acid:#446000;--sub:#444b53;--edge:#77806e;--line:#cbd0c5;--grid:#1925080b;color-scheme:light}
 a,button,summary{color:inherit;text-decoration:none;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 button{background:transparent;border:1px solid var(--edge);border-radius:30px;font:inherit;padding:0 16px}
 button:hover,a:hover,summary:hover{color:var(--acid)}
@@ -32,8 +35,8 @@ section,footer{width:var(--width);margin:auto;padding:64px 0;min-width:0}
 .copy a{pointer-events:auto}
 .byline{display:flex;align-items:center;gap:14px;font:700 clamp(30px,3.1vw,52px)/1.15 Arial,sans-serif;letter-spacing:-.045em;color:var(--text)}
 #traces{color:var(--acid);fill:var(--acid)}
-h1,.signature,strong{font:400 min(12.3vw,204px)/.99 Anton,Impact,sans-serif;letter-spacing:-.027em}
-h1{margin:25px 0 20px}
+h1,.signature,strong{font:400 min(12.3vw,204px)/.99 Anton,AntonImpact,AntonArial,sans-serif;letter-spacing:-.027em}
+h1{margin:25px 0 20px}.hero h1{white-space:nowrap}
 em{color:var(--acid);font-style:normal}
 .hero p{font-size:clamp(16px,1.45vw,23px);letter-spacing:-.02em}
 
@@ -51,7 +54,7 @@ canvas{width:100%;height:100%;display:block;touch-action:pan-y}
 .baseline,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .baseline{position:absolute;bottom:0;width:100%;padding:13px 0;color:var(--sub);border-bottom:1px solid var(--line)}
 #time,small,.panels a{color:var(--acid)}
-.section-id{display:block;margin-bottom:10px;color:var(--sub)}.section-id+h2,.section-id+.row h2{font-family:Anton,sans-serif;font-size:clamp(2.25rem,4vw,3rem);font-weight:400;letter-spacing:.01em}h2{font-size:clamp(33px,4.3vw,72px);line-height:1.1;letter-spacing:-.06em;font-weight:600}
+.section-id{display:block;margin-bottom:10px;color:var(--sub)}.section-id+h2,.section-id+.row h2{font-family:Anton,AntonImpact,AntonArial,sans-serif;font-size:clamp(2.25rem,4vw,3rem);font-weight:400;letter-spacing:.01em}h2{font-size:clamp(33px,4.3vw,72px);line-height:1.1;letter-spacing:-.06em;font-weight:600}
 h3{font-size:clamp(24px,2.25vw,38px);line-height:1.15;letter-spacing:-.04em}
 .controls button{width:52px;height:52px;padding:0;font-size:28px}
 .controls #viewAll{width:auto;padding:0 18px;font:600 15px Arial,sans-serif;gap:10px}
@@ -59,7 +62,7 @@ h3{font-size:clamp(24px,2.25vw,38px);line-height:1.15;letter-spacing:-.04em}
 #work:has(.grid) #viewAll:before{width:4px;height:14px;box-shadow:6px 0 var(--acid),12px 0 var(--acid);margin:0 14px 0 0}
 output{color:var(--sub);margin-right:12px}
 .rail{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:9px;margin:28px -9px 0;scroll-padding:9px;touch-action:pan-y pinch-zoom;user-select:none}
-.rail:focus-visible,.project:focus-visible{outline:none}.rail:focus-visible .project[aria-current=true] h3,.project:focus-visible h3{text-decoration:underline 3px var(--acid);text-underline-offset:5px}.rail.dragging{scroll-snap-type:none;cursor:grabbing}
+.rail:focus-visible,.project:focus-visible{outline:none}.rail:focus-visible .project[aria-current=true] h3,.project:focus-visible h3,.rail.keys .project:focus h3{text-decoration:underline 3px var(--acid);text-underline-offset:5px}.rail.dragging{scroll-snap-type:none;cursor:grabbing}
 .project,.bento article,.panels article,.lab,dialog{background:var(--card);border:1px solid var(--line);border-radius:14px}
 .project{border:0;display:block;flex:0 0 calc((100% - 60px)/3.25);scroll-snap-align:start;position:relative;color:var(--text);border-radius:4px}
 
@@ -68,7 +71,7 @@ output{color:var(--sub);margin-right:12px}
 
 .light :is(.callout,.description small){color:#344b00}
 .light :is(.tag,.section-id){color:#383e45}
-.project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project:nth-child(2) img{object-fit:contain;padding:8px}
+.project[href="qc-ldpc.html"] img{scale:1.15}.project[href="harvard-processor.html"] img{scale:2.75;translate:16% -4%}.project[href="#boards"] img{object-fit:contain;padding:8px}
 .project:hover img{transform:scale(1.035)}
 .description,.bento article,.panels article,.panel{padding:clamp(20px,2vw,34px)}
 .description h3,.bio h3,.panels h3{margin:13px 0}
@@ -113,7 +116,7 @@ details[open] summary:before{content:"−"}
 dialog{color:var(--text);width:min(92vw,980px)}
 dialog::backdrop{background:#000c}
 dialog form{text-align:right}
-#large{display:block;margin:12px auto;max-width:100%;max-height:64vh;object-fit:contain}
+#large{display:block;width:100%;height:auto;margin:12px auto;max-width:100%;max-height:64vh;object-fit:contain}
 dialog .actions{justify-content:center}
 footer{border-top:1px solid var(--line);padding:38px 0 24px}
 footer .actions{gap:20px}
@@ -150,7 +153,7 @@ footer .actions{gap:14px;font-size:14px}.signature{margin-top:33px}
 .case p{max-width:74ch;font-size:clamp(16px,1.4vw,20px);margin-bottom:18px}
 .stats,.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0}
 .stats div,.case .trace,.evidence a{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
-.stats div{color:var(--acid);font:clamp(32px,4vw,58px)/1.2 Anton,Impact,sans-serif}
+.stats div{color:var(--acid);font:clamp(32px,4vw,58px)/1.2 Anton,AntonImpact,AntonArial,sans-serif}
 .stats span{display:block;color:var(--sub);font:15px/1.4 Arial,sans-serif;margin-top:12px}
 .case .trace,.case .trace small,.case .trace b{color:var(--text)}
 .case .trace small,.case .trace b{color:var(--acid)}
@@ -245,3 +248,21 @@ footer .actions{gap:14px;font-size:14px}.signature{margin-top:33px}
   .destinations:before{content:"";position:absolute;top:25%;bottom:25%;right:100%;width:8%;border:2px solid var(--acid);border-right:0}
   .path:has(.destinations) .route:last-of-type{margin-right:1.75%}
 }
+
+.static-wafer{position:absolute;inset:0;width:100%;height:100%}
+.credentials{display:inline}
+#boardLink{display:block;width:100%;min-width:0;background:none;border:0;padding:0;cursor:zoom-in}
+.light .stage .layers button[aria-pressed=true]{background:#edf2d9;color:#263d00;border-color:#edf2d9}
+#caption{color:var(--text)}
+.missing{width:var(--width);max-width:1100px;margin:auto;padding:clamp(135px,22vh,250px) 0 60px}
+.missing h1{font-size:clamp(50px,10vw,140px);text-transform:uppercase}
+.missing span,.missing svg{color:var(--acid)}
+.missing svg{display:block;width:min(100%,450px);margin:36px 0;stroke:currentColor;stroke-width:3;fill:none}
+.missing circle{fill:var(--bg)}
+.missing p{max-width:52ch;font-size:clamp(17px,1.6vw,22px);margin-bottom:26px}
+@media(prefers-reduced-motion:no-preference){
+ .missing path{animation:connect .85s ease-out both}
+ @keyframes connect{from{stroke-dasharray:520;stroke-dashoffset:520}to{stroke-dasharray:520;stroke-dashoffset:0}}
+}
+
+.metric-label{color:var(--acid);font:13px/1.45 Consolas,"Courier New",monospace;letter-spacing:.055em}

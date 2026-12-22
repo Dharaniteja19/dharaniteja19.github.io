@@ -1,23 +1,46 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self' 'sha256-nKdmFXSzxzvNKZekitPTfiljfSxFjEYqlvUuqhV5N0c='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080A">
+<script>try{if(localStorage.getItem('mdt-theme')==='light'){document.documentElement.classList.add('light');document.querySelector('meta[name="theme-color"]').content='#f5f6ef'}}catch{}</script>
 <title>QC-LDPC decoder | M. Dharani Teja</title>
 <meta name="description" content="How a 14-core QC-LDPC decoder met a 7 ns clock target on ZedBoard, with routed timing and SimVision results.">
-<meta name="theme-color" content="#07080A">
-<link rel="preload" href="anton.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="studio.css?v=projects2"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0c'/%3E%3Cpath d='M3 28h7V12h10v16h10V12h7' stroke='%23d4ff00' fill='none' stroke-width='4'/%3E%3C/svg%3E">
-<meta property="og:type" content="website"><meta property="og:title" content="QC-LDPC decoder | M. Dharani Teja"><meta property="og:description" content="See the check node design, FPGA timing margins and ASIC layout of a 648-bit QC-LDPC decoder.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}}</script><meta property="og:image" content="https://dharaniteja19.github.io/decoder-layout.png"><meta property="og:image:alt" content="Decoder layout in Innovus"><meta name="twitter:card" content="summary_large_image"></head><body id="top"><a class="skip" href="#story">Skip to project</a>
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css?v=22">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://dharaniteja19.github.io/qc-ldpc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M. Dharani Teja">
+<meta property="og:url" content="https://dharaniteja19.github.io/qc-ldpc.html">
+<meta property="og:title" content="QC-LDPC decoder | M. Dharani Teja">
+<meta property="og:description" content="How a 14-core QC-LDPC decoder met a 7 ns clock target on ZedBoard, with routed timing and SimVision results.">
+<meta property="og:image" content="https://dharaniteja19.github.io/decoder-layout.png">
+<meta property="og:image:width" content="541">
+<meta property="og:image:height" content="533">
+<meta property="og:image:alt" content="QC-LDPC decoder routing in Cadence Innovus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QC-LDPC decoder | M. Dharani Teja">
+<meta name="twitter:description" content="How a 14-core QC-LDPC decoder met a 7 ns clock target on ZedBoard, with routed timing and SimVision results.">
+<meta name="twitter:image" content="https://dharaniteja19.github.io/decoder-layout.png">
+<meta name="twitter:image:alt" content="QC-LDPC decoder routing in Cadence Innovus">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "M. Dharani Teja", "sameAs": ["https://github.com/Dharaniteja19", "https://www.linkedin.com/in/dharanitejamamillapally/"], "email": "dharaniteja19@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "IIITDM Kurnool"}, "@id": "https://dharaniteja19.github.io/#person", "url": "https://dharaniteja19.github.io/"}, {"@type": "WebPage", "url": "https://dharaniteja19.github.io/qc-ldpc.html", "name": "QC-LDPC decoder | M. Dharani Teja", "description": "How a 14-core QC-LDPC decoder met a 7 ns clock target on ZedBoard, with routed timing and SimVision results.", "image": "https://dharaniteja19.github.io/decoder-layout.png", "author": {"@id": "https://dharaniteja19.github.io/#person"}}]}</script>
+</head>
+<body id="top"><a class="skip" href="#story">Skip to project</a>
 <div class="ruler" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
-<header><a class="mark" href="index.html" aria-label="M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
+<header><a class="mark" href="index.html" aria-label="MDT — M. Dharani Teja, home"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true"><path d="M1 25H8V7H19V25H30V7H38" fill="none" stroke="#D4FF00" stroke-width="5"/></svg>MDT</a>
 <nav aria-label="Main"><a href="index.html#work">Projects</a><a href="index.html#education">About</a><a href="index.html#boards">PCBs</a><a href="index.html#contact">Contact</a></nav>
-<button id="theme" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
+<button type="button" id="theme" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></button></header>
 <main id="story" class="case"><a href="index.html#work">← All projects</a><h1>QC-LDPC decoder</h1>
 <p class="lead">This rate-1/2 decoder uses 14 pipelined check node cores to decode 648-bit codewords on ZedBoard.</p>
 <dl class="overview">
   <div><dt>My role</dt><dd>I designed the Min/Submin logic that selects a magnitude for each outgoing check node message.</dd></div>
   <div><dt>Tools</dt><dd>Verilog, Vivado, SimVision, Genus and Innovus</dd></div>
-  <div><dt>Outcome</dt><dd>Our team programmed the ZedBoard, verified decoder outputs on the board and demonstrated the design to faculty.</dd></div>
+  <div><dt>Outcome</dt><dd>Our team programmed the ZedBoard and demonstrated the decoder to faculty. We verified the outputs on the board. The figures below document simulation and implementation.</dd></div>
 </dl>
 
 <h2>How the check node works</h2>
@@ -46,12 +69,12 @@
 <p>The pipeline matched the reference model on 12 frames for iteration count, convergence and bit errors. In a separate eight-frame board simulation, two noisy frames reached the iteration limit. Matching the reference can still leave bit errors.</p>
 <p>The 45 nm ASIC decoder core had −0.243 ns hold slack after routing. Hold timing remains open on that implementation.</p>
 
-<div class="evidence"><a href="decoder-waveform.png"><img loading="lazy" decoding="async" alt="SimVision traces showing the input loading and start of the decoder" src="decoder-waveform.png">Simulation · SimVision input sequence ↗</a><a href="decoder-layout.png"><img loading="lazy" decoding="async" alt="Final routed ASIC layout for the decoder core" src="decoder-layout.png">ASIC · Innovus routing ↗</a></div><p class="caption">QC-LDPC project report, figures 3 and 10 and table 7. The clock and positive slack values above refer to the FPGA build.</p>
+<div class="evidence"><a href="decoder-waveform.png"><img width="1400" height="860" loading="lazy" decoding="async" alt="SimVision traces showing the input loading and start of the decoder" src="decoder-waveform.png">Simulation · SimVision input sequence ↗</a><a href="decoder-layout.png"><img width="541" height="533" loading="lazy" decoding="async" alt="Final routed ASIC layout for the decoder core" src="decoder-layout.png">ASIC · Innovus routing ↗</a></div><p class="caption">QC-LDPC project report, figures 3 and 10 and table 7. The clock and positive slack values above refer to the FPGA build.</p>
 <div class="sources"><a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard/blob/main/result.md">ZedBoard results report ↗</a>
 <a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard/blob/main/results/verification/pipeline_and_board.txt">Verification log ↗</a>
 <a class="source" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard#cadence-innovus-physical-design">ASIC results ↗</a></div>
 <div class="actions"><a class="ext" href="https://github.com/Dharaniteja19/QC-LDPC-Zedboard">Repository</a><a class="ext" href="index.html#contact">Contact</a></div></main><footer id="contact"><div class="row"><a href="mailto:dharaniteja19@gmail.com">dharaniteja19@gmail.com ↗</a><div class="actions">
 <a href="https://github.com/Dharaniteja19">GitHub ↗</a><a href="https://www.linkedin.com/in/dharanitejamamillapally/">LinkedIn ↗</a><a href="Dharani-Teja-Resume.pdf">Résumé ↗</a><a href="#top">Top ↑</a></div></div>
 <div class="signature">DHARANI TEJA</div></footer>
-<script>const el=id=>document.getElementById(id);</script>
-<script src="workspace.js?v=projects2"></script></body></html>
+<script src="workspace.js?v=22"></script>
+</body></html>
